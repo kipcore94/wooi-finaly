@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kipcore Hedging">
+  <title>Kipcore Hedging</title>
+  <defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4099ff"/><stop offset="1" stop-color="#1760d6"/></linearGradient></defs>
+  <rect width="64" height="64" rx="14" fill="url(#kg)"/>
+  <rect x="14" y="12" width="9" height="40" rx="1.5" fill="#fff"/>
+  <path d="M23 34 L39 12 H51 L32 37 Z" fill="#3ddc84"/>
+  <path d="M29 30 L51 52 H39 L23 36 Z" fill="#ff7a66"/>
+</svg>

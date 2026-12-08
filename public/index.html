@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kipcore Hedging — Automated Deriv Hedging Bot &amp; SmartTrader Tool</title>
+<meta name="description" content="Kipcore Hedging is a free Deriv trading bot: submit two opposing SmartTrader orders back-to-back, automate hedging, watch live charts and track combined profit.">
+<meta name="keywords" content="Kipcore Hedging, Kipcore, Kipcore trading bot, Kipcore Deriv bot, Deriv SmartTrader platform, automated Deriv hedging, Deriv trading tools, Deriv bot, Deriv hedging bot, Deriv synthetic indices, Deriv options trading">
+<meta name="author" content="Kipcore Hedging">
+<meta name="application-name" content="Kipcore Hedging">
+<meta name="apple-mobile-web-app-title" content="Kipcore Hedging">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
+<meta name="bingbot" content="index, follow">
+<!-- Google Search Console: paste your code here, e.g. <meta name="google-site-verification" content="YOUR_CODE"> -->
+<!-- Bing Webmaster Tools (optional): <meta name="msvalidate.01" content="YOUR_CODE"> -->
+<meta name="theme-color" content="#1769c2">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://kipcorehedging.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://kipcorehedging.netlify.app/">
+<link rel="alternate" hreflang="x-default" href="https://kipcorehedging.netlify.app/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kipcore Hedging">
+<meta property="og:title" content="Kipcore Hedging — Automated Deriv Hedging Bot &amp; SmartTrader Tool">
+<meta property="og:description" content="Submit two opposing Deriv SmartTrader orders back-to-back, automate hedging, follow live candle charts and manage combined profit — all from your browser with your Deriv Personal Access Token.">
+<meta property="og:url" content="https://kipcorehedging.netlify.app/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kipcorehedging.netlify.app/og-image.png">
+<meta property="og:image:secure_url" content="https://kipcorehedging.netlify.app/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kipcore Hedging — automated Deriv hedging bot with live candle chart, BUY leg and SELL leg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kipcore Hedging — Automated Deriv Hedging Bot &amp; SmartTrader Tool">
+<meta name="twitter:description" content="Free browser-based Deriv trading bot: BUY BOTH hedged pairs, automation, live charts and a Combined Profit Monitor.">
+<meta name="twitter:image" content="https://kipcorehedging.netlify.app/og-image.png">
+<meta name="twitter:image:alt" content="Kipcore Hedging — automated Deriv hedging bot">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kipcorehedging.netlify.app/#website",
+      "url": "https://kipcorehedging.netlify.app/",
+      "name": "Kipcore Hedging",
+      "alternateName": ["Kipcore", "KIPCORE HEDGING", "Kipcore trading bot", "Kipcore Deriv bot"],
+      "description": "Automated Deriv hedging bot and SmartTrader trading tool.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://kipcorehedging.netlify.app/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kipcorehedging.netlify.app/#organization",
+      "name": "Kipcore Hedging",
+      "url": "https://kipcorehedging.netlify.app/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kipcorehedging.netlify.app/icon-512.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kipcorehedging.netlify.app/#software",
+      "name": "Kipcore Hedging",
+      "alternateName": ["Kipcore trading bot", "Kipcore Deriv bot"],
+      "url": "https://kipcorehedging.netlify.app/",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Trading bot",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "image": "https://kipcorehedging.netlify.app/og-image.png",
+      "screenshot": "https://kipcorehedging.netlify.app/og-image.png",
+      "description": "Kipcore Hedging is a browser-based trading tool for Deriv Options. It connects with a Deriv Personal Access Token (PAT), submits two opposing SmartTrader orders back-to-back (BUY BOTH) with separate durations, and adds automated hedging, hedge recovery, profit and loss limits, Smart Martingale, live 1-minute candle charts and a Combined Profit Monitor for contracts opened manually on Deriv.",
+      "featureList": [
+        "Connects to Deriv with a Personal Access Token (PAT)",
+        "BUY BOTH: submits two opposing Deriv orders back-to-back",
+        "Deriv SmartTrader contract types: Rise/Fall, Higher/Lower, Touch/No Touch, Matches/Differs, Over/Under, Even/Odd, Ends Between/Outside, Stays Between/Goes Outside, Asians, Resets, High/Low Ticks, Only Ups/Downs",
+        "Automated hedging with repeat triggers",
+        "Hedge recovery for incomplete pairs",
+        "Session profit target and stop loss",
+        "Smart Martingale",
+        "Live candlestick chart with a Deriv-synchronized candle countdown and barriers",
+        "Combined Profit Monitor for manually opened Deriv contracts",
+        "Demo and Real account switching"
+      ],
+      "keywords": "Kipcore Hedging, Kipcore trading bot, Kipcore Deriv bot, Deriv SmartTrader platform, automated Deriv hedging, Deriv trading tools",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@id": "https://kipcorehedging.netlify.app/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kipcorehedging.netlify.app/#webpage",
+      "url": "https://kipcorehedging.netlify.app/",
+      "name": "Kipcore Hedging — Automated Deriv Hedging Bot & SmartTrader Trading Tool",
+      "isPartOf": { "@id": "https://kipcorehedging.netlify.app/#website" },
+      "about": { "@id": "https://kipcorehedging.netlify.app/#software" },
+      "primaryImageOfPage": "https://kipcorehedging.netlify.app/og-image.png",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kipcorehedging.netlify.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Kipcore Hedging?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Kipcore Hedging is a free, browser-based Deriv trading bot. It submits two opposing Deriv SmartTrader orders back-to-back (BUY BOTH) and can repeat hedged pairs automatically, with profit and loss limits, hedge recovery, live candle charts and a Combined Profit Monitor." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Kipcore connect to Deriv?",
+          "acceptedAnswer": { "@type": "Answer", "text": "You paste your own Deriv Personal Access Token (PAT) and press CONNECT. The token is kept only in the page's memory and is sent only to Deriv's official API. Kipcore has no separate login and does not store your token." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Deriv markets and contract types does the Kipcore trading bot support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Synthetic indices (Step, Volatility, Jump, Daily Reset and Basket indices), Forex, Commodities and Stock Indices, with Deriv SmartTrader contract types including Rise/Fall, Higher/Lower, Touch/No Touch, digit contracts, Ends/Stays Between, Asians, Resets, High/Low Ticks and Only Ups/Downs, as offered by Deriv for each symbol." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I test Kipcore Hedging without real money?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Kipcore starts on your Deriv DEMO account. Switching to a REAL account requires an explicit confirmation." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#101820;font:15px Arial,sans-serif}.app{width:min(100%,1100px);margin:auto;padding:8px}.top{display:grid;grid-template-columns:245px minmax(0,1fr);gap:8px;align-items:start}.left,.trading,.automation{background:#eff7ff;border:1px solid #d7e9f8;border-radius:16px}.left{padding:13px;min-height:340px}.master{display:flex;align-items:center;gap:5px;font-weight:bold}.master input{width:100%;min-width:0}input,select{font:14px Arial;border:1px solid #b8c7d3;border-radius:8px;background:white;height:34px;padding:5px 8px;min-width:0}button{font:bold 14px Arial;border:1px solid #c5d1dc;border-radius:8px;background:linear-gradient(#fff,#edf2f6);color:#253746;height:36px;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}#connect{width:100%;margin-top:8px;background:#1769c2;color:#fff;border:0}.masterstatus{text-align:center;line-height:1.4;margin:9px 0 15px;padding:8px;background:#fff;border-radius:9px;overflow-wrap:anywhere}.left label{display:block;font-weight:bold;margin:9px 0 4px}.left select,.left>input{width:100%;display:block;margin-bottom:4px}.trading{padding:15px;min-height:450px}.positions{display:grid;grid-template-columns:1fr 1fr;gap:24px;min-height:175px}.position h2{font-size:20px;margin:0 0 12px}.line{display:grid;grid-template-columns:75px 8px minmax(0,1fr);align-items:center;gap:5px;margin:7px 0}.line input,.line select{width:100%}.purchase{width:100%;height:48px;background:#f05b46;color:white;border:0;margin:5px 0 12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}.metric{background:#fff;border:1px solid #dce8f1;border-radius:9px;padding:9px}.metric span{display:block;color:#526575;font-size:12px}.metric strong{display:block;font-size:18px;margin-top:4px;overflow-wrap:anywhere}.loglabel{font-weight:bold;margin:5px 0}.log{height:165px;overflow:auto;background:#fff;border:1px solid #dce8f1;border-radius:8px;padding:9px;font:12px/1.5 Consolas,monospace;color:#263746;white-space:pre-wrap}.automation{margin:8px 0 20px 253px;width:calc(100% - 253px);padding:14px}.activate{width:100%;height:48px;background:linear-gradient(#4099ff,#1760d6);color:#fff;border:0;font-size:18px}.auto-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 25px;padding:15px 8px 5px}.group{background:#fff;border:1px solid #dce8f1;border-radius:10px;padding:10px}.checkhead{font-weight:bold;display:flex;align-items:center;gap:7px;margin-bottom:8px}.checkhead input{width:16px;height:16px}.auto-line{display:grid;grid-template-columns:minmax(110px,1fr) minmax(80px,140px);gap:8px;align-items:center;margin:6px 0;font-size:13px}.auto-line input,.auto-line select{width:100%}.auto-action{width:100%;margin-top:6px}.smallnote{font-size:12px;color:#526575;margin-top:10px;line-height:1.5}.state{font-weight:bold;color:#1769c2}.danger{color:#bd2b20}.good{color:#168044}.footer{font-size:11px;color:#526575;margin-top:10px;line-height:1.45}@media(max-width:720px){.top{grid-template-columns:1fr}.automation{margin:8px 0;width:100%}.left{min-height:0}}@media(max-width:480px){.positions,.auto-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.app{padding:5px}.trading,.automation{padding:10px}}
+.acctswitch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.mode{height:34px}.mode.active.demo{background:#168044;color:#fff;border:0}.mode.active.real{background:#bd2b20;color:#fff;border:0}.left.realmode{border:2px solid #bd2b20}.balance{display:block;font-size:17px;font-weight:bold;margin-top:4px}.realbadge{display:none;background:#bd2b20;color:#fff;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:bold;margin-left:4px}.realmode .realbadge{display:inline-block}#refreshBalance{width:100%;height:30px;font-size:12px;margin-top:-8px;margin-bottom:6px}.legtag{font-size:12px;color:#526575;font-weight:normal;margin-left:6px}.legs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.leg{background:#fff;border:1px solid #dce8f1;border-radius:9px;padding:8px 9px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}.leg b{display:block}.leg.ok{border-color:#168044}.leg.bad{border-color:#bd2b20;background:#fff5f4}.leg.warn{border-color:#d68a00;background:#fffaf0}.recovery{display:none;border:2px solid #bd2b20;background:#fff5f4;border-radius:10px;padding:10px;margin:0 0 12px;font-size:13px;line-height:1.5}.recovery.show{display:block}.recovery h3{margin:0 0 6px;font-size:15px;color:#bd2b20}.recovery ol{margin:4px 0 8px;padding-left:20px}.recovery .row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.recovery button{height:auto;min-height:34px;padding:4px}.testopt{display:flex!important;gap:6px;align-items:flex-start;font-weight:normal!important;font-size:12px;color:#526575}.testopt input{height:auto;width:auto!important;display:inline!important}@media(max-width:480px){.legs,.recovery .row{grid-template-columns:1fr}}
+/* Layout: START AUTOMATION → Combined Profit Monitor → automation settings */.automation-top{margin:8px 0 8px 253px}.automation-settings{margin:0 0 20px 253px}.automation-settings .auto-grid{padding-top:0}@media(max-width:720px){.automation-top{margin:8px 0}.automation-settings{margin:0 0 20px}}
+/* Combined Profit Monitor (added) */.cpm{margin:0 0 20px 253px;width:calc(100% - 253px);padding:14px;background:#eff7ff;border:1px solid #d7e9f8;border-radius:16px}.cpm h2{font-size:20px;margin:0 0 12px}.cpm-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 25px}.cpm-target{font-size:18px;color:#168044}.cpm-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#cpmStart{height:44px;background:linear-gradient(#22a35a,#168044);color:#fff;border:0}#cpmStop{height:44px}.cpm-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpm-list .leg{white-space:pre-line}.cpm-list .leg button{height:30px;margin-top:6px;font-size:12px;width:100%}.cpm-tag{display:inline-block;font-size:11px;font-weight:bold;border-radius:5px;padding:1px 6px;margin-left:4px;background:#e4edf4;color:#253746}.cpm-tag.good{background:#e3f4ea;color:#168044}.cpm-tag.danger{background:#fde8e6;color:#bd2b20}.cpm-tag.warn{background:#fff1d6;color:#8a5a00}.cpm-portfolio{margin-top:8px;font-size:13px;max-height:180px;overflow:auto}.cpm-portfolio label{display:flex;gap:6px;align-items:flex-start;padding:4px 0;border-top:1px solid #edf2f6}.cpm-portfolio input{height:auto;width:auto;margin-top:2px}@media(max-width:720px){.cpm{margin:0 0 20px;width:100%}}@media(max-width:480px){.cpm-grid,.cpm-list{grid-template-columns:1fr}.cpm{padding:10px}}
+/* Live candle chart (added) — sits between Position #1 and Position #2 */.positions{grid-template-columns:minmax(0,1fr) minmax(220px,1.15fr) minmax(0,1fr);grid-template-areas:"p1 kc p2";gap:16px}.positions>.position:first-child{grid-area:p1}.positions>.position:last-child{grid-area:p2}.kc{grid-area:kc;position:relative;height:236px;background:#05070a;border:1px solid #1d2733;border-radius:12px;overflow:hidden;align-self:start;box-shadow:0 2px 8px rgba(16,24,32,.18)}.kc canvas{position:absolute;inset:0;display:block}.kc-head{position:absolute;top:6px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;font:bold 11px Arial;color:#c9d4df}.kc-state{color:#8b98a6;font-weight:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}.kc-state.live{color:#22c55e;font-weight:bold}.kc-state.live:before{content:"● "}.kc-state.warn{color:#f59e0b}.kc-zoom{position:absolute;bottom:20px;left:8px;display:flex;gap:3px;z-index:2}.kc-zoom button{pointer-events:auto;width:22px;height:20px;padding:0;border:1px solid #2a3644;border-radius:4px;background:rgba(17,24,33,.85);color:#c9d4df;font:bold 13px/1 Arial;cursor:pointer}.kc-zoom button:hover{background:#1d2733;color:#fff}.kc-zoom button:disabled{opacity:.35;cursor:default}.kc-zoom #kcZoomReset{width:auto;padding:0 6px;font-size:10px}.kc canvas{touch-action:pan-y}@media(max-width:980px){.positions{grid-template-columns:1fr 1fr;grid-template-areas:"p1 p2" "kc kc";gap:14px 24px}.kc{height:220px}}@media(max-width:480px){.positions{grid-template-columns:1fr;grid-template-areas:"p1" "kc" "p2"}.kc{height:210px}}
+/* Site header + About (SEO, added) — static HTML that describes Kipcore Hedging without JavaScript */.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 4px 10px}.brand img{width:36px;height:36px;flex:none;border-radius:9px}.brand h1{font-size:21px;margin:0;line-height:1.2;color:#101820;letter-spacing:.2px}.brand p{margin:0;font-size:13px;color:#526575;line-height:1.35}.brand .brand-text{min-width:0;flex:1 1 220px}.brand a{color:#1769c2;font-size:13px;font-weight:bold;text-decoration:none;white-space:nowrap}.brand a:hover{text-decoration:underline}.about{margin:0 0 20px;padding:18px;background:#eff7ff;border:1px solid #d7e9f8;border-radius:16px;line-height:1.6;color:#253746}.about h2{font-size:20px;margin:0 0 10px;color:#101820}.about h3{font-size:16px;margin:18px 0 8px;color:#101820}.about p{margin:0 0 10px}.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}.about-grid .group h4{margin:0 0 4px;font-size:14px;color:#101820}.about-grid .group p{margin:0;font-size:13px}.about ol,.about ul{margin:4px 0 10px;padding-left:22px}.about details{background:#fff;border:1px solid #dce8f1;border-radius:9px;padding:8px 12px;margin:6px 0}.about summary{font-weight:bold;cursor:pointer;color:#101820}.about details p{margin:6px 0 2px;font-size:14px}.about .risk{background:#fff5f4;border:1px solid #f3c4bf;border-radius:9px;padding:10px 12px;font-size:13px;color:#7a2219;margin-top:14px}.sitefoot{font-size:12px;color:#526575;text-align:center;padding:0 8px 16px;line-height:1.5}.noscript-note{background:#fff5f4;border:1px solid #f3c4bf;border-radius:9px;padding:10px 12px;margin:0 0 8px;font-size:14px}@media(max-width:720px){.about-grid{grid-template-columns:1fr 1fr}}@media(max-width:480px){.about-grid{grid-template-columns:1fr}.about{padding:12px}.brand h1{font-size:19px}}
+.kc-column{grid-area:kc;min-width:0;align-self:start}.kc-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding:8px 10px;background:#05070a;color:#c9d4df;border-radius:10px}.kc-count-label,.kc-timeframe{font-size:11px}.kc-count{display:block;color:#fff;font:bold clamp(26px,4vw,40px)/1.05 Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.kc-timeframe select{display:block;margin-top:4px}.kc-quote{margin:10px 0 0;padding:8px;background:#eff7ff;border-radius:8px;color:#253746;font-size:12px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}.market-state{margin:5px 0;font-size:12px}
+</style>
+</head>
+<body><main class="app">
+<header class="brand" id="siteHeader">
+  <img src="/favicon.svg" alt="Kipcore Hedging logo" width="36" height="36">
+  <div class="brand-text"><h1>Kipcore Hedging</h1><p>Automated Deriv hedging bot &amp; SmartTrader trading tool — submit two opposing Deriv orders back-to-back, with live charts and a Combined Profit Monitor.</p></div>
+  <a href="#about">About Kipcore</a>
+</header>
+<noscript><div class="noscript-note"><strong>Kipcore Hedging needs JavaScript.</strong> Turn on JavaScript to connect your Deriv account with your Personal Access Token and use the trading tools. You can read about Kipcore Hedging <a href="#about">below</a>.</div></noscript>
+<div class="top">
+<aside class="left" id="leftPanel">
+  <div class="master"><strong>PAT</strong><input id="pat" type="password" placeholder="Paste your Deriv PAT" autocomplete="off" spellcheck="false" aria-label="Deriv Personal Access Token"></div>
+  <button id="connect">CONNECT</button>
+  <div class="acctswitch" role="group" aria-label="Account type"><button id="modeDemo" class="mode demo active" type="button">DEMO</button><button id="modeReal" class="mode real" type="button">REAL</button></div>
+  <select id="account" aria-label="Deriv account" style="width:100%;margin-top:6px;display:none"></select>
+  <div class="masterstatus" id="status">Not connected</div>
+  <button id="refreshBalance" type="button" disabled>Refresh &amp; verify balance</button>
+  <label for="market">Market group</label><select id="market"><option>Synthetic Indices</option><option>Forex</option><option>Commodities</option><option>Stock Indices</option></select>
+  <label for="submarket">Market type</label><select id="submarket"><option>Step Indices</option><option>Volatility Indices</option><option>Crash/Boom Indices</option><option>Jump Indices</option><option>Daily Reset Indices</option><option>Basket Indices</option><option>Major pairs</option><option>Minor pairs</option><option>Metals</option><option>American indices</option><option>European indices</option><option>Asia/Oceania indices</option></select>
+  <label for="symbol">Symbol</label><select id="symbol">
+    <option value="stpRNG4" selected>Step Index 400</option><option value="stpRNG">Step Index 100</option><option value="stpRNG2">Step Index 200</option><option value="stpRNG3">Step Index 300</option><option value="stpRNG5">Step Index 500</option><option value="stpRNG6">Step Index 600 (not listed by Deriv)</option><option value="stpRNG7">Step Index 700 (not listed by Deriv)</option><option value="stpRNG8">Step Index 800 (not listed by Deriv)</option><option value="stpRNG9">Step Index 900 (not listed by Deriv)</option>
+    <option value="R_10">Volatility 10 Index</option><option value="R_25">Volatility 25 Index</option><option value="R_50">Volatility 50 Index</option><option value="R_75">Volatility 75 Index</option><option value="R_100">Volatility 100 Index</option><option value="1HZ10V">Volatility 10 (1s) Index</option><option value="1HZ25V">Volatility 25 (1s) Index</option><option value="1HZ50V">Volatility 50 (1s) Index</option><option value="1HZ75V">Volatility 75 (1s) Index</option><option value="1HZ100V">Volatility 100 (1s) Index</option>
+    <!-- Added: remaining official Deriv SmartTrader underlyings (from Deriv active_symbols / contracts_for) -->
+    <optgroup label="Volatility Indices (more)"><option value="1HZ15V">Volatility 15 (1s) Index</option><option value="1HZ30V">Volatility 30 (1s) Index</option><option value="1HZ90V">Volatility 90 (1s) Index</option></optgroup>
+    <optgroup label="Jump Indices"><option value="JD10">Jump 10 Index</option><option value="JD25">Jump 25 Index</option><option value="JD50">Jump 50 Index</option><option value="JD75">Jump 75 Index</option><option value="JD100">Jump 100 Index</option></optgroup>
+    <optgroup label="Daily Reset Indices"><option value="RDBULL">Bull Market Index</option><option value="RDBEAR">Bear Market Index</option></optgroup>
+    <optgroup label="Basket Indices"><option value="WLDAUD">AUD Basket</option><option value="WLDEUR">EUR Basket</option><option value="WLDGBP">GBP Basket</option><option value="WLDUSD">USD Basket</option><option value="WLDXAU">Gold Basket</option></optgroup>
+    <optgroup label="Forex — Major pairs"><option value="frxAUDJPY">AUD/JPY</option><option value="frxAUDUSD">AUD/USD</option><option value="frxEURAUD">EUR/AUD</option><option value="frxEURCAD">EUR/CAD</option><option value="frxEURCHF">EUR/CHF</option><option value="frxEURGBP">EUR/GBP</option><option value="frxEURJPY">EUR/JPY</option><option value="frxEURUSD">EUR/USD</option><option value="frxGBPAUD">GBP/AUD</option><option value="frxGBPJPY">GBP/JPY</option><option value="frxGBPUSD">GBP/USD</option><option value="frxUSDCAD">USD/CAD</option><option value="frxUSDCHF">USD/CHF</option><option value="frxUSDJPY">USD/JPY</option></optgroup>
+    <optgroup label="Forex — Minor pairs"><option value="frxAUDCAD">AUD/CAD</option><option value="frxAUDCHF">AUD/CHF</option><option value="frxAUDNZD">AUD/NZD</option><option value="frxEURNZD">EUR/NZD</option><option value="frxGBPCAD">GBP/CAD</option><option value="frxGBPCHF">GBP/CHF</option><option value="frxGBPNZD">GBP/NZD</option><option value="frxNZDJPY">NZD/JPY</option><option value="frxNZDUSD">NZD/USD</option><option value="frxUSDMXN">USD/MXN</option><option value="frxUSDPLN">USD/PLN</option></optgroup>
+    <optgroup label="Commodities — Metals"><option value="frxXAUUSD">Gold/USD</option><option value="frxXAGUSD">Silver/USD</option><option value="frxXPTUSD">Platinum/USD</option><option value="frxXPDUSD">Palladium/USD</option></optgroup>
+    <optgroup label="Stock Indices"><option value="OTC_DJI">Wall Street 30</option><option value="OTC_SPC">US 500</option><option value="OTC_NDX">US Tech 100</option><option value="OTC_FTSE">UK 100</option><option value="OTC_GDAXI">Germany 40</option><option value="OTC_FCHI">France 40</option><option value="OTC_AEX">Netherlands 25</option><option value="OTC_SSMI">Swiss 20</option><option value="OTC_SX5E">Euro 50</option><option value="OTC_AS51">Australia 200</option><option value="OTC_HSI">Hong Kong 50</option><option value="OTC_N225">Japan 225</option></optgroup>
+  </select>
+  <p id="marketState" class="market-state" role="status" hidden></p>
+  <label class="testopt" for="simFail"><input type="checkbox" id="simFail"><span>Test mode: make Deriv reject the SELL leg (DEMO only, never applied on REAL)</span></label>
+  <div class="footer">Paste your Deriv Personal Access Token (PAT) and press CONNECT. The token is kept only in this page's memory and is sent only to Deriv. Every trade goes only to the account shown above; switching to REAL requires confirmation.</div>
+</aside>
+<section class="trading">
+  <div class="positions">
+    <div class="position"><h2>Position #1<span class="legtag">BUY leg</span></h2><div class="line"><span>Contract</span><span>:</span><select id="c1"><option value="CALL" selected>Rise</option><option value="PUT">Fall</option><option value="HIGHER">Higher</option><option value="LOWER">Lower</option><option value="DIGITMATCH">Matches</option><option value="DIGITDIFF">Differs</option><option value="DIGITOVER">Over</option><option value="DIGITUNDER">Under</option><option value="DIGITEVEN">Even</option><option value="DIGITODD">Odd</option><option value="ONETOUCH">Touch</option><option value="NOTOUCH">No Touch</option><option value="CALLE">Rise (allow equals)</option><option value="PUTE">Fall (allow equals)</option><option value="EXPIRYRANGE">Ends Between</option><option value="EXPIRYMISS">Ends Outside</option><option value="RANGE">Stays Between</option><option value="UPORDOWN">Goes Outside</option><option value="ASIANU">Asian Rise</option><option value="ASIAND">Asian Fall</option><option value="RESETCALL">Reset Call</option><option value="RESETPUT">Reset Put</option><option value="TICKHIGH">High Tick</option><option value="TICKLOW">Low Tick</option><option value="RUNHIGH">Only Ups</option><option value="RUNLOW">Only Downs</option></select></div><div class="line"><span>Stake</span><span>:</span><input id="s1" type="number" value="1" min="0.35" step="0.01"></div><div class="line"><span>Barrier</span><span>:</span><input id="b1" type="text" placeholder="Only if contract needs it"></div><div class="line" id="lbline1" style="display:none"><span>Low barrier</span><span>:</span><input id="lb1" type="text" placeholder="Low barrier, e.g. -0.50"></div><div class="line"><span>Duration</span><span>:</span><div style="display:flex;gap:5px;min-width:0"><input id="duration1" type="number" value="6" min="1" step="1"><select id="unit1"><option value="m" selected>minutes</option><option value="s">seconds</option><option value="t">ticks</option><option value="h">hours</option><option value="d">days</option></select></div></div><p class="kc-quote" id="kcQuote1" aria-label="Position 1 Deriv quote">Connect to see a Deriv quote.</p></div>
+    <div class="kc-column">
+      <div class="kc-controls"><div class="kc-count-label">Next candle in <span class="kc-count" id="kcCount" role="timer">—</span></div><label class="kc-timeframe" for="kcGran">Chart timeframe<select id="kcGran"><option value="60" selected>1m</option><option value="300">5m</option><option value="900">15m</option><option value="1800">30m</option><option value="3600">1h</option><option value="14400">4h</option><option value="86400">1d</option></select></label></div>
+      <div class="kc" id="kcBox" aria-label="Live candle chart of the selected symbol"><canvas id="kcCanvas" role="img" aria-label="Live candlestick chart"></canvas><div class="kc-head"><span id="kcTitle">—</span><span id="kcState" class="kc-state">Connect to load live candles</span></div><div class="kc-zoom" role="group" aria-label="Chart zoom"><button type="button" id="kcZoomOut" title="Zoom out (show more candles)" aria-label="Zoom out">&minus;</button><button type="button" id="kcZoomIn" title="Zoom in (bigger candles)" aria-label="Zoom in">+</button><button type="button" id="kcZoomReset" title="Reset zoom" aria-label="Reset zoom">1×</button></div></div>
+    </div>
+    <div class="position"><h2>Position #2<span class="legtag">SELL leg</span></h2><div class="line"><span>Contract</span><span>:</span><select id="c2"><option value="PUT" selected>Fall</option><option value="CALL">Rise</option><option value="LOWER">Lower</option><option value="HIGHER">Higher</option><option value="DIGITDIFF">Differs</option><option value="DIGITMATCH">Matches</option><option value="DIGITUNDER">Under</option><option value="DIGITOVER">Over</option><option value="DIGITODD">Odd</option><option value="DIGITEVEN">Even</option><option value="NOTOUCH">No Touch</option><option value="ONETOUCH">Touch</option><option value="PUTE">Fall (allow equals)</option><option value="CALLE">Rise (allow equals)</option><option value="EXPIRYMISS">Ends Outside</option><option value="EXPIRYRANGE">Ends Between</option><option value="UPORDOWN">Goes Outside</option><option value="RANGE">Stays Between</option><option value="ASIAND">Asian Fall</option><option value="ASIANU">Asian Rise</option><option value="RESETPUT">Reset Put</option><option value="RESETCALL">Reset Call</option><option value="TICKLOW">Low Tick</option><option value="TICKHIGH">High Tick</option><option value="RUNLOW">Only Downs</option><option value="RUNHIGH">Only Ups</option></select></div><div class="line"><span>Stake</span><span>:</span><input id="s2" type="number" value="1" min="0.35" step="0.01"></div><div class="line"><span>Barrier</span><span>:</span><input id="b2" type="text" placeholder="Only if contract needs it"></div><div class="line" id="lbline2" style="display:none"><span>Low barrier</span><span>:</span><input id="lb2" type="text" placeholder="Low barrier, e.g. -0.50"></div><div class="line"><span>Duration</span><span>:</span><div style="display:flex;gap:5px;min-width:0"><input id="duration2" type="number" value="6" min="1" step="1"><select id="unit2"><option value="m" selected>minutes</option><option value="s">seconds</option><option value="t">ticks</option><option value="h">hours</option><option value="d">days</option></select></div></div><p class="kc-quote" id="kcQuote2" aria-label="Position 2 Deriv quote">Connect to see a Deriv quote.</p></div>
+  </div>
+  <button class="purchase" id="purchase">BUY BOTH — POSITION #1 (BUY) + POSITION #2 (SELL)</button>
+  <div class="legs"><div class="leg" id="legBuy"><b>BUY leg · Position #1</b><span id="legBuyText">Idle</span></div><div class="leg" id="legSell"><b>SELL leg · Position #2</b><span id="legSellText">Idle</span></div></div>
+  <div class="recovery" id="recovery" role="alert">
+    <h3 id="recTitle">INCOMPLETE PAIR — NEW ENTRIES STOPPED</h3>
+    <div id="recDetail"></div>
+    <ol>
+      <li>Do not start new pairs. Automation has been stopped and entries are locked.</li>
+      <li>Choose one: <b>Sell unmatched contract</b> to close the open leg at market price, or <b>Buy missing leg</b> to complete the hedge with a fresh quote (same stake and settings), or leave it running and let it settle.</li>
+      <li>Use <b>Check open positions</b> to confirm on Deriv what is actually open on this account.</li>
+      <li>When no unmatched contract remains open, press <b>Resume entries</b>.</li>
+    </ol>
+    <div class="row"><button id="recSell" type="button">Sell unmatched contract</button><button id="recBuyMissing" type="button">Buy missing leg</button><button id="recPortfolio" type="button">Check open positions</button><button id="recResume" type="button">Resume entries</button></div>
+  </div>
+  <div class="metrics"><div class="metric"><span>Automation</span><strong id="autoState">Stopped</strong></div><div class="metric"><span>Net result (session)</span><strong id="net">$0.00</strong></div><div class="metric"><span>Completed pairs</span><strong id="pairs">0</strong></div><div class="metric"><span>Live price</span><strong id="price">—</strong></div></div>
+  <div class="loglabel">Activity log</div><div class="log" id="log" aria-live="polite"></div>
+</section></div>
+<section class="automation automation-top">
+  <button class="activate" id="activate">START AUTOMATION</button>
+</section>
+<section class="cpm" id="cpmPanel" aria-labelledby="cpmTitle">
+  <h2 id="cpmTitle">Combined Profit Monitor<span class="legtag">for contracts you opened manually on Deriv · any contract type Deriv lets you resell · this panel never buys</span></h2>
+  <div class="cpm-grid">
+    <div class="group"><div class="checkhead">Select contracts to monitor together</div><div class="auto-line"><span>Contract ID</span><input id="cpmAddId" type="text" inputmode="numeric" placeholder="e.g. 271234567890" autocomplete="off" spellcheck="false"></div><button class="auto-action" id="cpmAdd" type="button">ADD CONTRACT BY ID</button><button class="auto-action" id="cpmFind" type="button">Load my open positions from Deriv</button><div id="cpmPortfolio" class="cpm-portfolio"></div><button class="auto-action" id="cpmAddPicked" type="button" style="display:none">ADD SELECTED POSITIONS</button></div>
+    <div class="group"><div class="checkhead">Close ALL selected contracts when combined P/L reaches</div><div class="auto-line"><span>Combined target (account currency)</span><input id="cpmTarget" type="number" value="0.10" min="0.01" step="0.01"></div><div class="smallnote" style="margin-top:4px">Combined P/L = the sum of every selected contract's P/L, from Deriv's live contract prices (already-closed contracts count with their confirmed result). Nothing is sold while the total is below the target, and a single contract is never sold because it is profitable on its own. When the target is reached, each contract gets a minimum sell price. Together those minimums cover the total purchase cost plus the target. All sell requests are sent at the same moment with those minimums, so Deriv refuses a sale instead of selling lower. Each sale is then checked with Deriv. Deriv has no all-or-nothing close for several contracts. If only some sell, the sold ones are kept and only the open ones are managed. The displayed P/L is an estimate until Deriv confirms each sale.</div></div>
+  </div>
+  <div class="cpm-btns"><button id="cpmStart" type="button">START MONITORING</button><button id="cpmStop" type="button" disabled>STOP MONITORING</button></div>
+  <div class="metrics"><div class="metric"><span>Monitor</span><strong id="cpmState">Idle</strong></div><div class="metric"><span>Selected contracts</span><strong id="cpmCount">0</strong></div><div class="metric"><span>Combined P/L (live estimate)</span><strong id="cpmNet">—</strong></div><div class="metric"><span>Realised P/L (confirmed by Deriv)</span><strong id="cpmReal">—</strong></div></div>
+  <div class="cpm-list" id="cpmList"><div class="leg">No contracts selected. Add a contract ID or load your open positions.</div></div>
+</section>
+<section class="automation automation-settings" aria-label="Automation settings">
+  <div class="auto-grid">
+    <div class="group"><div class="checkhead"><input type="checkbox" id="risk" checked><label for="risk">Session profit / loss limits</label></div><div class="auto-line"><span>Target profit ($)</span><input id="target" type="number" value="5" min="0" step="0.01"></div><div class="auto-line"><span>Stop loss ($)</span><input id="stop" type="number" value="5" min="0" step="0.01"></div></div>
+    <div class="group"><div class="checkhead"><input type="checkbox" id="marti"><label for="marti">Smart Martingale (high risk)</label></div><div class="auto-line"><span>Stake multiplier</span><input id="multiplier" type="number" value="2" min="1" max="5" step="0.1"></div><div class="auto-line"><span>Maximum level</span><input id="maxLevel" type="number" value="2" min="0" max="5" step="1"></div><div class="auto-line"><span>After max level</span><select id="afterMax"><option value="stop">Stop bot</option><option value="reset">Reset to base stake</option></select></div></div>
+    <div class="group"><div class="checkhead"><input type="checkbox" id="external"><label for="external">Manual external trigger</label></div><button class="auto-action" id="fireExternal">FIRE ONE PAIR</button><div class="smallnote">When enabled, the bot waits for this button instead of repeating automatically. This is a local manual trigger, not a public webhook.</div></div>
+    <div class="group"><div class="checkhead"><input type="checkbox" id="trigger1" checked><label for="trigger1">Auto Trigger 1</label></div><div class="auto-line"><span>Repeat delay (sec)</span><input id="x1" type="number" value="5" min="1"></div><div class="auto-line"><span>Maximum pairs (0 = no cap)</span><input id="number1" type="number" value="1" min="0" step="1"></div></div>
+    <div class="group"><div class="checkhead"><input type="checkbox" id="trigger2"><label for="trigger2">Auto Trigger 2</label></div><div class="auto-line"><span>Repeat delay (sec)</span><input id="x2" type="number" value="30" min="1"></div></div>
+    <div class="group"><div class="checkhead"><input type="checkbox" id="trigger3"><label for="trigger3">Auto Trigger 3</label></div><div class="auto-line"><span>Repeat delay (sec)</span><input id="x3" type="number" value="60" min="1"></div></div>
+  </div>
+  <div class="smallnote">Automation runs a new pair only after both contracts in the previous pair have settled. If multiple auto triggers are enabled, the shortest selected delay is used. The Number setting limits total completed pairs. Both legs are quoted first, then both buy orders are sent together; a pair counts as opened only when Deriv confirms BOTH contracts. If only one leg is confirmed, entries stop and the recovery panel appears.</div>
+</section>
+<section class="about" id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About Kipcore Hedging — the automated Deriv hedging bot</h2>
+  <p><strong>Kipcore Hedging</strong> (also known as the <strong>Kipcore trading bot</strong> or <strong>Kipcore Deriv bot</strong>) is a free, browser-based trading tool for <strong>Deriv Options</strong>. It works with the <strong>Deriv SmartTrader</strong> contract types and lets you open two opposing positions at the same moment: a BUY leg and a SELL leg, each with its own contract type, stake, barrier and duration. You can trade one hedged pair, or let Kipcore repeat pairs automatically within your own profit and loss limits.</p>
+  <p>Kipcore connects directly to Deriv's official API with your own <strong>Deriv Personal Access Token (PAT)</strong>. There is no separate sign-up. Your token stays in the page's memory only and is sent only to Deriv. It is never stored by Kipcore.</p>
+
+  <h3>Deriv trading tools in Kipcore Hedging</h3>
+  <div class="about-grid">
+    <div class="group"><h4>BUY BOTH hedged pairs</h4><p>Both legs are quoted first, then both orders are sent back-to-back on one connection. Deriv does not guarantee that the contracts open at the same time.</p></div>
+    <div class="group"><h4>Automated Deriv hedging</h4><p>Auto triggers repeat hedged pairs after each pair settles, with a session profit target, a stop loss and an optional Smart Martingale.</p></div>
+    <div class="group"><h4>Hedge recovery</h4><p>If Deriv confirms only one leg, new entries stop and you choose whether to sell the unmatched contract, buy the missing leg or let it settle.</p></div>
+    <div class="group"><h4>Live candle chart</h4><p>A 1-minute candlestick chart follows the selected symbol in real time and shows the contract barrier exactly as Deriv reports it.</p></div>
+    <div class="group"><h4>Combined Profit Monitor</h4><p>Monitor contracts you opened manually on Deriv and close all of them together once their combined profit reaches your target.</p></div>
+    <div class="group"><h4>Demo and Real accounts</h4><p>Kipcore starts on your Deriv demo account. Switching to a real-money account needs an explicit confirmation.</p></div>
+  </div>
+
+  <h3>Supported Deriv SmartTrader markets and contract types</h3>
+  <p>Markets: Synthetic Indices (Step, Volatility, Crash/Boom, Jump, Daily Reset and Basket indices), Forex major and minor pairs, Commodities (gold, silver, platinum, palladium) and Stock Indices. Contract types: Rise/Fall, Higher/Lower, Touch/No Touch, Matches/Differs, Over/Under, Even/Odd, Ends Between/Ends Outside, Stays Between/Goes Outside, Asian Rise/Fall, Reset Call/Put, High/Low Tick and Only Ups/Only Downs. Kipcore checks each contract against what Deriv offers for the chosen symbol before it trades.</p>
+
+  <h3>How to use the Kipcore trading bot</h3>
+  <ol>
+    <li>Create a Personal Access Token in your Deriv account settings.</li>
+    <li>Paste the token into the PAT field above and press <strong>CONNECT</strong>.</li>
+    <li>Pick a market and symbol, then set Position #1 (BUY leg) and Position #2 (SELL leg).</li>
+    <li>Press <strong>BUY BOTH</strong> for one pair, or <strong>START AUTOMATION</strong> to repeat pairs within your limits.</li>
+  </ol>
+
+  <h3>Frequently asked questions</h3>
+  <details><summary>What is Kipcore Hedging?</summary><p>Kipcore Hedging is a free, browser-based Deriv trading bot. It submits two opposing Deriv SmartTrader orders back-to-back (BUY BOTH) and can repeat hedged pairs automatically, with profit and loss limits, hedge recovery, live candle charts and a Combined Profit Monitor.</p></details>
+  <details><summary>How does Kipcore connect to Deriv?</summary><p>You paste your own Deriv Personal Access Token (PAT) and press CONNECT. The token is kept only in the page's memory and is sent only to Deriv's official API. Kipcore has no separate login and does not store your token.</p></details>
+  <details><summary>Which Deriv markets and contract types does the Kipcore trading bot support?</summary><p>Synthetic indices (Step, Volatility, Jump, Daily Reset and Basket indices), Forex, Commodities and Stock Indices, with Deriv SmartTrader contract types including Rise/Fall, Higher/Lower, Touch/No Touch, digit contracts, Ends/Stays Between, Asians, Resets, High/Low Ticks and Only Ups/Downs, as offered by Deriv for each symbol.</p></details>
+  <details><summary>Can I test Kipcore Hedging without real money?</summary><p>Yes. Kipcore starts on your Deriv DEMO account. Switching to a REAL account requires an explicit confirmation.</p></details>
+
+  <p class="risk"><strong>Risk warning:</strong> Trading options and other derivatives is risky, and you can lose all of the money you stake. Hedging does not guarantee a profit, and past results do not predict future results. Kipcore Hedging is an independent tool and is not affiliated with or endorsed by Deriv. Test on a demo account first and only trade money you can afford to lose.</p>
+</section>
+<footer class="sitefoot">© Kipcore Hedging · Automated Deriv hedging bot &amp; Deriv SmartTrader trading tool · <a href="https://kipcorehedging.netlify.app/">kipcorehedging.netlify.app</a></footer>
+</main>
+<script>
+'use strict';
+// Authentication: Deriv Personal Access Token (PAT) + built-in Deriv App ID (Deriv-App-ID header), per the Deriv Options REST API.
+// Deriv endpoints: GET /trading/v1/options/accounts, POST /trading/v1/options/accounts/{accountId}/otp (returns the authenticated WebSocket URL).
+const DERIV_APP_ID='34Q9naZkom6FvX9NFuSEI';
+const DERIV_API_BASE='https://api.derivws.com';
+let patToken='';             // the PAT pasted by the user; held in memory only
+const $=id=>document.getElementById(id);
+const LEGS=[{key:'buy',n:1,label:'BUY'},{key:'sell',n:2,label:'SELL'}];
+const BARRIER_TYPES=['HIGHER','LOWER','DIGITMATCH','DIGITDIFF','DIGITOVER','DIGITUNDER','ONETOUCH','NOTOUCH'];
+const DIGIT_TYPES=['DIGITMATCH','DIGITDIFF','DIGITOVER','DIGITUNDER'];
+// ---------- added SmartTrader contract types (official Deriv API contract_type values) ----------
+// In/Out contracts take a high `barrier` plus a low `barrier2`; High/Low Ticks take `selected_tick` (1-5);
+// Asians, Reset Call/Put and Only Ups/Downs take no user barrier. CALLE/PUTE behave like CALL/PUT.
+const TWO_BARRIER_TYPES=['EXPIRYRANGE','EXPIRYMISS','RANGE','UPORDOWN'];
+const TICK_SELECT_TYPES=['TICKHIGH','TICKLOW'];
+const NO_BARRIER_TYPES=['ASIANU','ASIAND','RESETCALL','RESETPUT','RUNHIGH','RUNLOW'];
+function applyExtraContractParams(req,low){const t=req.contract_type;
+  if(TWO_BARRIER_TYPES.includes(t)){if(low)req.barrier2=low;}
+  else if(TICK_SELECT_TYPES.includes(t)){if(req.barrier!=null){req.selected_tick=Number(req.barrier);delete req.barrier;}}
+  else if(NO_BARRIER_TYPES.includes(t)||NO_USER_BARRIER_TYPES.includes(t)){delete req.barrier;}
+  return req;}
+function validateExtraContractInputs(){for(let i=1;i<=2;i++){const type=$('c'+i).value,barrier=$('b'+i).value.trim(),low=$('lb'+i).value.trim();
+  if(TWO_BARRIER_TYPES.includes(type)){if(!barrier||!low)throw new Error('Position '+i+' ('+type+') requires a high barrier and a low barrier.');if(!/^[+-]?\d+(\.\d+)?$/.test(low))throw new Error('Position '+i+' low barrier must be a number.');if(Number(low)>=Number(barrier))throw new Error('Position '+i+' low barrier must be below the high barrier.');}
+  if(TICK_SELECT_TYPES.includes(type)&&!/^[1-5]$/.test(barrier))throw new Error('Position '+i+' ('+type+') needs the predicted tick number (1-5) in the Barrier field.');}}
+function updateExtraContractFields(n){const t=$('c'+n).value;$('lbline'+n).style.display=TWO_BARRIER_TYPES.includes(t)?'':'none';$('b'+n).placeholder=TWO_BARRIER_TYPES.includes(t)?'High barrier, e.g. +0.50':TICK_SELECT_TYPES.includes(t)?'Tick number 1-5':NO_BARRIER_TYPES.includes(t)?'Not used for this contract':'Only if contract needs it';
+  // Trade-type fix: show the barrier row only for contracts that take one, with the right label.
+  const bl=$('b'+n).closest('.line');if(bl){bl.style.display=(NO_BARRIER_TYPES.includes(t)||NO_USER_BARRIER_TYPES.includes(t))?'none':'';const lab=bl.querySelector('span');if(lab)lab.textContent=TWO_BARRIER_TYPES.includes(t)?'High barrier':TICK_SELECT_TYPES.includes(t)?'Tick (1-5)':'Barrier';}}
+
+// ---------- trade-type compatibility (Deriv contracts_for drives offered types, durations and barrier inputs) ----------
+// Rise/Fall and Even/Odd take no barrier: a leftover value in the hidden field must never be sent (Deriv: "Invalid barrier").
+const NO_USER_BARRIER_TYPES=['CALL','PUT','CALLE','PUTE','DIGITEVEN','DIGITODD'];
+const UNIT_SECONDS={s:1,m:60,h:3600,d:86400};
+let offerings={symbol:null,list:null,error:null};   // contracts_for.available for the selected symbol
+function parseDur(str){const m=/^(\d+)([smhdt])$/.exec(String(str||''));return m?{d:Number(m[1]),u:m[2]}:null;}
+function durSeconds(d,u){return u==='t'?null:d*UNIT_SECONDS[u];}
+function offeringsFor(type){return Array.isArray(offerings.list)?offerings.list.filter(a=>a.contract_type===type):[];}
+function offeringsReady(){return !!offerings.symbol&&offerings.symbol===$('symbol').value;}
+// Returns the Deriv offering (tick / intraday / daily) that accepts this duration, or null.
+function matchOffering(type,d,u){const list=offeringsFor(type);if(!Number.isFinite(d)||d<1)return null;
+  if(u==='t')return list.find(a=>{const lo=parseDur(a.min_contract_duration),hi=parseDur(a.max_contract_duration);return a.expiry_type==='tick'&&lo&&hi&&lo.u==='t'&&d>=lo.d&&d<=hi.d;})||null;
+  const s=durSeconds(d,u);const ok=list.filter(a=>{const lo=parseDur(a.min_contract_duration),hi=parseDur(a.max_contract_duration);return a.expiry_type!=='tick'&&lo&&hi&&lo.u!=='t'&&s>=durSeconds(lo.d,lo.u)&&s<=durSeconds(hi.d,hi.u);});
+  return ok.find(a=>a.expiry_type===(u==='d'?'daily':'intraday'))||ok[0]||null;}
+function typeLabel(t){const o=$('c1').querySelector('option[value="'+t+'"]');return (o&&(o.dataset.label||o.textContent))||t;}
+function allowedDurations(t){return offeringsFor(t).map(a=>a.min_contract_duration+'–'+a.max_contract_duration+(a.expiry_type==='daily'?' (absolute barrier)':'')).join(', ');}
+function offeredSummary(){const seen=new Set([...$('c1').options].map(o=>o.value));return [...new Set((offerings.list||[]).map(a=>a.contract_type))].filter(t=>seen.has(t)).map(typeLabel).join(', ')||'none of the KIPCORE contract types';}
+function markOfferedOptions(){const sym=$('symbol').value;for(const n of [1,2])for(const o of $('c'+n).options){if(!o.dataset.label)o.dataset.label=o.textContent;const ok=!offerings.error&&offeringsFor(o.value).length>0;o.textContent=o.dataset.label+(ok?'':' — not offered on '+sym);}}
+// Checks both legs against what Deriv offers for the symbol. Runs before every quote (via validateInputs).
+function validateTradeTypes(){if(!offeringsReady())return;const sym=$('symbol').value;
+  if(offerings.error)throw new Error('Deriv offers no contracts for '+sym+' ('+offerings.error+'). Choose another symbol.');
+  for(let i=1;i<=2;i++){const t=$('c'+i).value,d=Number($('duration'+i).value),u=$('unit'+i).value;
+    if(!offeringsFor(t).length)throw new Error('Position '+i+': '+typeLabel(t)+' ('+t+') is not offered by Deriv for '+sym+'. Offered here: '+offeredSummary()+'.');
+    const m=matchOffering(t,d,u);
+    if(!m)throw new Error('Position '+i+': '+typeLabel(t)+' on '+sym+' does not accept a duration of '+d+u+'. Deriv allows: '+allowedDurations(t)+'.');
+    if(m.expiry_type==='daily'){const ids=TWO_BARRIER_TYPES.includes(t)?['b'+i,'lb'+i]:BARRIER_TYPES.includes(t)&&!DIGIT_TYPES.includes(t)?['b'+i]:[];
+      for(const id of ids){const v=$(id).value.trim();if(/^[+-]/.test(v))throw new Error('Position '+i+': contracts longer than 24 hours need an absolute barrier price (e.g. '+(m.barrier||m.high_barrier)+'), not a relative offset like '+v+'.');}}}}
+// Picks, for each leg independently, the duration closest to that leg's current one that Deriv accepts for its contract type.
+function fitDuration(){let changed=false;for(const n of [1,2])if(fitLegDuration(n))changed=true;return changed;}
+function fitLegDuration(n){const t=$('c'+n).value,d=Number($('duration'+n).value),u=$('unit'+n).value;
+  if(matchOffering(t,d,u))return false;
+  const cands=[];for(const a of offeringsFor(t)){const x=parseDur(a.min_contract_duration);if(x)cands.push(x);}
+  const ok=cands.filter(c=>matchOffering(t,c.d,c.u));
+  if(!ok.length)return false;
+  const size=c=>c.u==='t'?c.d:durSeconds(c.d,c.u),cur=Number.isFinite(d)&&d>0?(u==='t'?d:durSeconds(d,u)):1;
+  const same=ok.filter(c=>(c.u==='t')===(u==='t')),pool=same.length?same:ok;
+  pool.sort((a,b)=>Math.abs(Math.log(size(a)/cur))-Math.abs(Math.log(size(b)/cur)));
+  const best=pool[0];$('duration'+n).value=String(best.d);$('unit'+n).value=best.u;
+  log('Position #'+n+' duration set to '+best.d+best.u+' — '+d+u+' is not offered by Deriv for '+typeLabel(t)+' on '+$('symbol').value+'.');return true;}
+function scaleRel(v,k){const dec=(String(v).split('.')[1]||'').length;const x=Number(v)*k;return (x>=0?'+':'')+x.toFixed(dec);}
+// Fills barrier fields that are empty (or were filled by KIPCORE) with Deriv's suggested barriers for this duration.
+// Intraday two-barrier defaults are for the minimum duration, so they are widened by sqrt(duration/min) to stay quotable.
+function suggestBarriers(n){const t=$('c'+n).value,d=Number($('duration'+n).value),u=$('unit'+n).value,m=matchOffering(t,d,u);if(!m)return;
+  const set=(id,v)=>{const el=$(id);if(v==null||v==='')return;if(!el.value.trim()||el.dataset.auto==='1'){el.value=v;el.dataset.auto='1';}};
+  if(TWO_BARRIER_TYPES.includes(t)){let hi=m.high_barrier,lo=m.low_barrier;if(hi&&lo&&/^[+-]/.test(hi)&&/^[+-]/.test(lo)){const min=parseDur(m.min_contract_duration);const k=u!=='t'&&min&&min.u!=='t'?Math.max(1,Math.sqrt(durSeconds(d,u)/durSeconds(min.d,min.u))):1;hi=scaleRel(hi,k);lo=scaleRel(lo,k);}set('b'+n,hi);set('lb'+n,lo);}
+  else if(t==='HIGHER'||t==='LOWER'||t==='ONETOUCH'||t==='NOTOUCH')set('b'+n,m.barrier);}
+// Barrier mode, like Deriv's own trade page: intraday/tick barriers are signed offsets from spot (+0.50 / -0.50),
+// contracts over 24 h use absolute prices. Deriv rejects a pair mixing the two ("Contract can have only one type of barrier"),
+// and reads an unsigned small number like 0.5 as an absolute price. This puts every barrier of a leg into one mode.
+const PRICE_BARRIER_TYPES=['HIGHER','LOWER','ONETOUCH','NOTOUCH',...TWO_BARRIER_TYPES];
+function barrierDecimals(...vs){return Math.max(2,...vs.map(v=>(String(v).split('.')[1]||'').length));}
+function fmtRel(x,dec){return (x>=0?'+':'')+x.toFixed(dec);}
+function normalizedBarriers(i){const t=$('c'+i).value;if(!PRICE_BARRIER_TYPES.includes(t))return null;
+  const two=TWO_BARRIER_TYPES.includes(t),ids=two?['b'+i,'lb'+i]:['b'+i],vals=ids.map(id=>$(id).value.trim());
+  if(vals.some(v=>!v||!/^[+-]?\d+(\.\d+)?$/.test(v)))return null;
+  const m=matchOffering(t,Number($('duration'+i).value),$('unit'+i).value),daily=!!(m&&m.expiry_type==='daily');
+  const spot=Number.isFinite(currentPrice)&&currentPrice>0?currentPrice:null,dec=barrierDecimals(...vals);
+  // Unsigned value: an absolute price if it is near the market price, otherwise an offset typed without its sign.
+  let kinds=vals.map(v=>/^[+-]/.test(v)?'rel':(spot!=null?(Number(v)>=spot*0.5?'abs':'rel'):(daily?'abs':'rel')));
+  let out=vals.map((v,k)=>kinds[k]==='rel'&&!/^[+-]/.test(v)?'+'+v:v);
+  const want=daily?'abs':(kinds.every(k=>k==='abs')?'abs':'rel');
+  if(kinds.some(k=>k!==want)){
+    if(spot==null)throw new Error('Position '+i+': barriers must all be offsets (e.g. +0.50 / -0.50) or all absolute prices. Wait for the live price so KIPCORE can convert them.');
+    out=out.map((v,k)=>kinds[k]===want?v:want==='abs'?(spot+Number(v)).toFixed(dec):fmtRel(Number(v)-spot,dec));}
+  return {ids,vals,out,want,two};}
+function normalizeBarrierInputs(){for(const i of [1,2]){const barriers=normalizedBarriers(i);if(!barriers)continue;const {ids,vals,out,want,two}=barriers;
+  ids.forEach((id,k)=>{if(out[k]!==vals[k]){$(id).value=out[k];log('Position #'+i+' '+(two?(k?'low':'high')+' barrier':'barrier')+' '+vals[k]+' → '+out[k]+(want==='abs'?' (absolute price, as Deriv requires for this duration).':' (offset from spot, as on Deriv).'));}});}}
+function resuggest(n){for(const id of ['b'+n,'lb'+n]){const el=$(id);if(el.dataset.auto==='1'){el.value='';delete el.dataset.auto;}}suggestBarriers(n);}
+function setOfferings(sym,list,error){offerings={symbol:sym,list,error};
+  log(error?'Deriv offers no contracts for '+sym+': '+error:'Deriv offers on '+sym+': '+offeredSummary()+'.');
+  markOfferedOptions();if(!(automationOn||cycleBusy)){fitDuration();resuggest(1);resuggest(2);}updateExtraContractFields(1);updateExtraContractFields(2);}
+async function loadOfferings(){if(!isLive())return;const sym=$('symbol').value,c=conn;
+  try{const r=await send({contracts_for:sym},15000,c);if(c===conn&&sym===$('symbol').value)setOfferings(sym,(r.contracts_for&&r.contracts_for.available)||[],null);}
+  catch(e){if(c!==conn||sym!==$('symbol').value)return;if(e.transport){log('Could not load the Deriv contract list for '+sym+': '+e.message);return;}setOfferings(sym,[],e.message);}}
+// Discover the live market catalogue from Deriv instead of relying only on the bundled starter list.
+// The existing list remains as a safe fallback if the API is unavailable.
+function kcMarketLabel(raw){
+  const key=String(raw||'').toLowerCase();
+  const known={synthetic_index:'Synthetic Indices',synthetics:'Synthetic Indices',forex:'Forex',commodities:'Commodities',indices:'Stock Indices',cryptocurrency:'Cryptocurrencies',crypto:'Cryptocurrencies',basket_index:'Basket Indices'};
+  return known[key]||key.replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'Other Markets';
+}
+function kcSubmarketLabel(raw){
+  const key=String(raw||'').toLowerCase();
+  const known={random_index:'Volatility Indices',step_index:'Step Indices',crash_boom:'Crash/Boom Indices',jump_index:'Jump Indices',daily_reset_indices:'Daily Reset Indices',basket_indices:'Basket Indices',major_pairs:'Major pairs',minor_pairs:'Minor pairs',metals:'Metals',american_indices:'American indices',european_indices:'European indices',asia_oceania_indices:'Asia/Oceania indices'};
+  return known[key]||key.replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'General';
+}
+let kcLiveCatalogue=null;
+function kcBuildMarketCatalogue(rows){
+  const clean=(rows||[]).map(x=>({
+    symbol:String(x.underlying_symbol||''),
+    name:String(x.underlying_symbol_name||x.underlying_symbol||''),
+    market:kcMarketLabel(x.market),
+    type:kcSubmarketLabel(x.submarket||x.subgroup||'General'),
+    rawMarket:String(x.market||''),rawSubmarket:String(x.submarket||'')
+  })).filter(x=>x.symbol&&x.name);
+  // Never fall back to the bundled selector list: only Deriv's live catalogue is authoritative.
+  const unique=[...new Map(clean.map(x=>[x.symbol,x])).values()];
+  clean.splice(0,clean.length,...unique);
+  if(!clean.length)return false;
+  clean.sort((a,b)=>a.market.localeCompare(b.market)||a.type.localeCompare(b.type)||a.name.localeCompare(b.name));
+  const market=$('market'),submarket=$('submarket'),symbol=$('symbol'),old=symbol.value;
+  const groups=[...new Set(clean.map(x=>x.market))];kcLiveCatalogue=clean;
+  market.replaceChildren();for(const g of groups){const o=document.createElement('option');o.value=g;o.textContent=g;market.append(o);}
+  symbol.replaceChildren();
+  const grouped=new Map();
+  for(const x of clean){
+    const key=x.market+'\\u0000'+x.type;
+    if(!grouped.has(key)){const og=document.createElement('optgroup');og.label=x.market+' — '+x.type;og.dataset.marketGroup=x.market;og.dataset.marketType=x.type;symbol.append(og);grouped.set(key,og);}
+    const o=document.createElement('option');o.value=x.symbol;o.textContent=x.name;
+    o.dataset.marketGroup=x.market;o.dataset.marketType=x.type;o.dataset.rawMarket=x.rawMarket;o.dataset.rawSubmarket=x.rawSubmarket;
+    grouped.get(key).append(o);
+  }
+  const chosen=clean.find(x=>x.symbol===old)||clean[0];symbol.value=chosen.symbol;market.value=chosen.market;
+  const rebuildSubmarkets=()=>{
+    const g=market.value,types=[...new Set(clean.filter(x=>x.market===g).map(x=>x.type))];
+    submarket.replaceChildren();for(const t of types){const o=document.createElement('option');o.value=t;o.textContent=t;submarket.append(o);}
+    const current=symbol.selectedOptions[0];submarket.value=current&&current.dataset.marketGroup===g?current.dataset.marketType:types[0];
+  };
+  rebuildSubmarkets();
+  market.disabled=false;submarket.disabled=false;symbol.disabled=false;
+  kcSyncMarketSelectors();
+  $('marketState').textContent='Loaded '+clean.length+' active markets directly from Deriv. Contract availability is checked for each selected market.';
+  $('marketState').hidden=false;
+  log('Loaded '+clean.length+' active underlying markets from Deriv across '+groups.length+' market groups.');
+  return true;
+}
+function kcClearMarketCatalogue(message){
+  kcLiveCatalogue=null;
+  for(const id of ['market','submarket','symbol']){
+    const el=$(id);el.replaceChildren();
+    const option=document.createElement('option');option.value='';option.textContent='Live Deriv market list unavailable';el.append(option);el.disabled=true;
+  }
+  offerings={symbol:'',list:[],error:'Live Deriv market catalogue unavailable'};
+  $('marketState').textContent=message+' Trading is blocked until Deriv returns its live market catalogue.';
+  $('marketState').hidden=false;
+}
+async function loadActiveSymbols(){
+  if(!isLive())return false;const c=conn;
+  try{const r=await send({active_symbols:'brief'},15000,c);
+    if(c!==conn)return false;
+    const rows=r.active_symbols||[];
+    if(!kcBuildMarketCatalogue(rows)){
+      const message='Deriv returned an empty or unrecognised active-symbol catalogue.';
+      kcClearMarketCatalogue(message);log(message);return false;
+    }
+    return true;
+  }catch(e){
+    if(c===conn){const message='Could not refresh active Deriv markets: '+e.message+'.';
+      kcClearMarketCatalogue(message);log(message);}
+    return false;
+  }
+}
+function onTradeTypeChange(){if(!offeringsReady()||automationOn||cycleBusy)return;fitDuration();resuggest(1);resuggest(2);}
+function onDurationChange(){if(!offeringsReady()||automationOn||cycleBusy)return;resuggest(1);resuggest(2);}
+
+let conn=null;              // the ONE live authorised connection: {socket,epoch,pending,account,wsType,verified,balance,loginid,intentional}
+let epochCounter=0,requestId=0,connecting=false,reconnectTimer=null,reconnectAttempts=0,pingTimer=null;
+let accounts=[],selectedType='demo',selectedAccountId=null;
+let tickSubscription=null,currentPrice=null,sessionNet=0,completedPairs=0,cycleBusy=false,automationOn=false,waitingExternal=false,cycleTimer=null,baseStakes=[1,1],currentStakes=[1,1],martingaleLevel=0,activePair=null,pairSeq=0;
+let entriesHalted=false,haltReason='';
+
+function log(message){const el=$('log');el.textContent+=new Date().toLocaleTimeString()+' — '+message+'\n';el.scrollTop=el.scrollHeight;}
+function cur(){return conn&&conn.account?conn.account.currency:'USD';}
+function money(n,c=cur()){n=Number(n)||0;return c==='USD'?(n<0?'-$':'$')+Math.abs(n).toFixed(2):(n<0?'-':'')+Math.abs(n).toFixed(2)+' '+c;}
+function setStatus(text){$('status').textContent=text;}
+function isLive(c=conn){return !!(c&&c===conn&&c.socket.readyState===WebSocket.OPEN&&c.verified);}
+function accountLabel(a){return a.account_id+' · '+a.account_type.toUpperCase()+' · '+a.currency;}
+
+function renderStatus(){
+  const left=$('leftPanel');left.classList.toggle('realmode',selectedType==='real');
+  $('modeDemo').classList.toggle('active',selectedType==='demo');$('modeReal').classList.toggle('active',selectedType==='real');
+  if(selectedType==='real'){$('simFail').checked=false;$('simFail').disabled=true;}else $('simFail').disabled=false;
+  const el=$('status');
+  if(isLive()){const a=conn.account;el.innerHTML='';const t=document.createElement('div');t.innerHTML='<b></b><span class="realbadge">REAL MONEY</span>';t.querySelector('b').textContent=a.account_id+' — '+(a.account_type==='real'?'REAL':'DEMO')+' account';el.appendChild(t);const b=document.createElement('span');b.className='balance';b.textContent=conn.balance==null?'Balance: …':'Balance: '+Number(conn.balance).toFixed(2)+' '+a.currency;el.appendChild(b);const v=document.createElement('div');v.style.fontSize='12px';v.textContent='Currency: '+a.currency+' · verified '+(conn.verifiedAt?new Date(conn.verifiedAt).toLocaleTimeString():'');el.appendChild(v);}
+  $('refreshBalance').disabled=!isLive();
+  $('connect').textContent=isLive()?('Connected to '+(conn.account.account_type==='real'?'Real':'Demo')):(connecting?'Connecting…':'CONNECT');
+  updateButtons();
+}
+function updateButtons(){$('purchase').disabled=cycleBusy||entriesHalted||!isLive();$('connect').disabled=connecting;$('modeDemo').disabled=connecting;$('modeReal').disabled=connecting;$('account').disabled=connecting;}
+function updateMetrics(){$('net').textContent=money(sessionNet);$('net').className=sessionNet>=0?'good':'danger';$('pairs').textContent=String(completedPairs);$('autoState').textContent=entriesHalted?'Halted':(automationOn?(waitingExternal?'Waiting for trigger':'Running'):'Stopped');$('autoState').className=entriesHalted?'danger':(automationOn?'good':'');updateButtons();}
+function populateAccountSelect(){const sel=$('account');sel.innerHTML='';const list=accounts.filter(a=>a.account_type===selectedType);for(const a of list){const o=document.createElement('option');o.value=a.account_id;o.textContent=accountLabel(a);sel.appendChild(o);}if(selectedAccountId&&list.some(a=>a.account_id===selectedAccountId))sel.value=selectedAccountId;sel.style.display=list.length>1?'block':'none';}
+
+// ---------- leg status display ----------
+const LEG_TEXT={idle:'Idle',quoting:'Getting quote…',quoted:'Quoted',sending:'Buy order sent — awaiting Deriv confirmation…',open:'OPEN (confirmed by Deriv)',won:'Settled: WON',lost:'Settled: LOST',sold:'Sold',failed:'FAILED — not purchased',unknown:'UNCONFIRMED — connection lost before Deriv replied',notsent:'Not sent'};
+function renderLegs(){for(const def of LEGS){const box=$(def.key==='buy'?'legBuy':'legSell'),txt=$(def.key==='buy'?'legBuyText':'legSellText');const leg=activePair&&activePair.legs[def.key];box.className='leg';if(!leg){txt.textContent='Idle';continue;}let s=(LEG_TEXT[leg.status]||leg.status);if(leg.contractId)s+='\nContract ID: '+leg.contractId;if(leg.buyPrice!=null)s+='\nPrice: '+money(leg.buyPrice,activePair.currency);if(leg.settled)s+='\nResult: '+money(leg.profit,activePair.currency);else if(leg.liveProfit!=null&&leg.status==='open')s+='\nLive P/L: '+money(leg.liveProfit,activePair.currency);if(leg.error)s+='\nReason: '+leg.error;txt.style.whiteSpace='pre-line';txt.textContent=s;box.classList.add(leg.status==='failed'?'bad':leg.status==='unknown'?'warn':(leg.contractId?'ok':'x'));}}
+
+// ---------- connection ----------
+function send(data,timeout=15000,c=conn){return new Promise((resolve,reject)=>{if(!c||c!==conn||c.socket.readyState!==WebSocket.OPEN)return reject(Object.assign(new Error('Not connected to the selected Deriv account'),{transport:true}));const id=++requestId;data.req_id=id;const timer=setTimeout(()=>{if(c.pending.has(id)){c.pending.delete(id);reject(Object.assign(new Error('Deriv API request timed out'),{transport:true}));}},timeout);c.pending.set(id,{resolve,reject,timer});try{c.socket.send(JSON.stringify(data));}catch(e){clearTimeout(timer);c.pending.delete(id);reject(Object.assign(e,{transport:true}));}});}
+// Used for every pair purchase. Registers and serialises every request first, then performs all socket writes on the SAME
+// authenticated socket back-to-back in one synchronous block (no awaits, no timers, no reply awaited in between),
+// recording a high-resolution timestamp for each write and for each reply's arrival (receivedAt).
+function sendConcurrent(reqs,timeout=15000,c=conn){const receivedAt=new Array(reqs.length).fill(NaN);const items=reqs.map((data,i)=>{let entry={};entry.promise=new Promise((resolve,reject)=>{entry.resolve=v=>{receivedAt[i]=performance.now();resolve(v);};entry.reject=e=>{receivedAt[i]=performance.now();reject(e);};});if(!c||c!==conn||c.socket.readyState!==WebSocket.OPEN){entry.reject(Object.assign(new Error('Not connected to the selected Deriv account'),{transport:true}));return entry;}const id=++requestId;data.req_id=id;entry.id=id;entry.payload=JSON.stringify(data);entry.timer=setTimeout(()=>{if(c.pending.has(id)){c.pending.delete(id);entry.reject(Object.assign(new Error('Deriv API request timed out'),{transport:true}));}},timeout);c.pending.set(id,{resolve:entry.resolve,reject:entry.reject,timer:entry.timer});return entry;});
+  const sentAt=new Array(items.length).fill(NaN);
+  for(let i=0;i<items.length;i++){const it=items[i];if(!it.payload)continue;sentAt[i]=performance.now();try{c.socket.send(it.payload);}catch(e){clearTimeout(it.timer);c.pending.delete(it.id);it.reject(Object.assign(e,{transport:true}));}}
+  return {promises:items.map(it=>it.promise),sentAt,receivedAt};}
+function rejectPending(c,error){for(const [,p] of c.pending){clearTimeout(p.timer);p.reject(error);}c.pending.clear();}
+function onSocketMessage(c,event){let msg;try{msg=JSON.parse(event.data);}catch{return;}if(c!==conn)return; // ignore anything from a stale connection
+  if(msg.req_id&&c.pending.has(msg.req_id)){const p=c.pending.get(msg.req_id);c.pending.delete(msg.req_id);clearTimeout(p.timer);if(msg.error)p.reject(Object.assign(new Error(msg.error.message||'Deriv API error'),{code:msg.error.code,deriv:true}));else p.resolve(msg);}
+  if(msg.msg_type==='tick'&&msg.tick?.symbol===$('symbol').value&&tickSubscription&&(!msg.tick.id||msg.tick.id===tickSubscription)){currentPrice=Number(msg.tick.quote);$('price').textContent=Number.isFinite(currentPrice)?currentPrice.toFixed(msg.tick.pip_size??2):'—';kcOnTick(msg.tick);}
+  if(msg.msg_type==='balance'&&msg.balance&&!msg.error){c.balance=Number(msg.balance.balance);renderStatus();}
+  if(msg.msg_type==='proposal_open_contract'&&msg.proposal_open_contract){handleContractUpdate(msg.proposal_open_contract);cpmOnContract(msg.proposal_open_contract);kcOnContract(msg.proposal_open_contract);}
+  if(msg.error&&!msg.req_id)log('API stream error: '+msg.error.message);
+}
+async function derivApi(path,options={}){
+  if(!patToken)throw Object.assign(new Error('Paste your Deriv Personal Access Token (PAT) first.'),{status:401});
+  const response=await fetch(DERIV_API_BASE+path,{...options,headers:{...(options.headers||{}),'Content-Type':'application/json','Authorization':'Bearer '+patToken,'Deriv-App-ID':DERIV_APP_ID}});
+  const text=await response.text();let data={};try{data=text?JSON.parse(text):{};}catch{data={message:text.trim()};}
+  if(!response.ok){const m=(Array.isArray(data.errors)&&data.errors[0]&&data.errors[0].message)||data.error||data.message||('Deriv API error '+response.status);throw Object.assign(new Error(response.status===401?'Deriv rejected the PAT ('+m+'). Check the token and its "trade" scope.':m),{status:response.status});}
+  return data;
+}
+function wsType(url){try{const u=new URL(url);if(!/derivws\.com$/.test(u.hostname))return null;if(/\/ws\/demo\/?$/.test(u.pathname))return 'demo';if(/\/ws\/real\/?$/.test(u.pathname))return 'real';}catch{}return null;}
+function closeConnection(reason){const c=conn;conn=null;clearInterval(pingTimer);tickSubscription=null;currentPrice=null;$('price').textContent='—';kcClearFeed($('symbol').value);if(c){c.intentional=true;rejectPending(c,Object.assign(new Error('Connection closed: '+reason),{transport:true}));try{c.socket.close();}catch{}}}
+async function loadAccounts(){const r=await derivApi('/trading/v1/options/accounts');accounts=Array.isArray(r.data)?r.data.filter(a=>a.account_type==='demo'||a.account_type==='real'):[];return accounts;}
+
+async function connect(){
+  if(connecting)return;if(isLive()){log('Already connected to '+conn.account.account_id+'.');return;}
+  connecting=true;renderStatus();
+  try{
+    const pat=$('pat').value.trim();
+    if(!pat)throw new Error('Paste your Deriv Personal Access Token (PAT), then press CONNECT.');
+    patToken=pat;
+    setStatus('Checking Deriv PAT…');
+    await loadAccounts();
+    const list=accounts.filter(a=>a.account_type===selectedType);
+    if(!list.length)throw new Error('No '+selectedType.toUpperCase()+' Options account was returned by Deriv for this login.');
+    const account=list.find(a=>a.account_id===selectedAccountId)||list[0];
+    selectedAccountId=account.account_id;populateAccountSelect();
+    await openAccount(account);
+  }catch(e){handleConnectError(e);}
+  finally{connecting=false;renderStatus();}
+}
+function handleConnectError(e){closeConnection('connection failed');setStatus('Not connected ('+selectedType.toUpperCase()+' selected)\n'+e.message);log('Connection error: '+e.message);if(e.status===401)log('Your Deriv PAT was rejected. Paste a valid PAT and press CONNECT.');renderStatus();}
+
+// Opens an authorised WebSocket for exactly one account and verifies it before trading is allowed.
+async function openAccount(account,{reconnect=false}={}){
+  closeConnection('opening new connection');
+  const epoch=++epochCounter;
+  setStatus((reconnect?'Reconnecting to ':'Connecting to ')+account.account_type.toUpperCase()+' account '+account.account_id+'…');
+  const r=await derivApi('/trading/v1/options/accounts/'+encodeURIComponent(account.account_id)+'/otp',{method:'POST'});
+  const otp={url:r.data&&r.data.url,account:{account_id:account.account_id,account_type:account.account_type,currency:account.currency,balance:account.balance}};
+  if(epoch!==epochCounter)throw new Error('Connection superseded by a newer request.');
+  if(!otp.url)throw new Error('Deriv did not return an authenticated WebSocket URL.');
+  const type=wsType(otp.url);
+  if(type!==account.account_type||!otp.account||otp.account.account_id!==account.account_id||otp.account.account_type!==account.account_type)throw new Error('Account safety check failed: the connection issued does not match the selected '+account.account_type.toUpperCase()+' account. Nothing was traded.');
+  const c={socket:new WebSocket(otp.url),epoch,pending:new Map(),account:{...otp.account},wsType:type,verified:false,balance:null,loginid:null,intentional:false};
+  conn=c;
+  c.socket.onmessage=ev=>onSocketMessage(c,ev);
+  c.socket.onclose=()=>onSocketClosed(c);
+  c.socket.onerror=()=>{if(c===conn)log('WebSocket network error.');};
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Authenticated WebSocket connection timed out')),15000);c.socket.addEventListener('open',()=>{clearTimeout(timer);resolve();},{once:true});c.socket.addEventListener('close',()=>{clearTimeout(timer);reject(new Error('Deriv closed the connection before it opened'));},{once:true});});
+  if(c!==conn)throw new Error('Connection superseded by a newer request.');
+  await verifyAccount(c);
+  reconnectAttempts=0;
+  try{await send({balance:1,subscribe:1},15000,c);}catch(e){log('Live balance stream unavailable: '+e.message+' (balance is still verified before every purchase).');}
+  clearInterval(pingTimer);pingTimer=setInterval(()=>{if(c===conn)send({ping:1},10000,c).catch(()=>{});},30000);
+  log((reconnect?'Reconnected':'Connected')+' to '+(c.account.account_type==='real'?'REAL':'DEMO')+' account '+c.account.account_id+' — balance '+Number(c.balance).toFixed(2)+' '+c.account.currency+'.');
+  renderStatus();
+  const marketsLoaded=await loadActiveSymbols();
+  if(marketsLoaded){
+    await subscribeTicks();
+    await loadOfferings();
+  }else{
+    log('Trading remains disabled because current Deriv markets could not be verified.');
+  }
+  if(reconnect)await resumeTracking();
+}
+// Asks Deriv (over this socket) which account it is and what it holds. Blocks trading on any mismatch.
+async function verifyAccount(c){
+  const r=await send({balance:1},15000,c);
+  const b=r.balance||{};
+  if(!b.currency||String(b.currency).toUpperCase()!==String(c.account.currency).toUpperCase())throw new Error('Account verification failed: Deriv reports currency '+(b.currency||'?')+' but '+c.account.account_id+' uses '+c.account.currency+'.');
+  if(b.loginid&&String(b.loginid).toUpperCase()!==String(c.account.account_id).toUpperCase())throw new Error('Account verification failed: the connection belongs to '+b.loginid+', not the selected account '+c.account.account_id+'. Trading blocked.');
+  if(c.wsType!==selectedType||c.account.account_type!==selectedType||c.account.account_id!==selectedAccountId)throw new Error('Account verification failed: the connection no longer matches the account selected in KIPCORE.');
+  c.balance=Number(b.balance);c.loginid=b.loginid||null;c.verified=true;c.verifiedAt=Date.now();renderStatus();
+  return c.balance;
+}
+function onSocketClosed(c){
+  if(c!==conn||c.intentional)return;
+  conn=null;clearInterval(pingTimer);tickSubscription=null;
+  kcCountdown();kcCheckConfig();kcDraw();
+  rejectPending(c,Object.assign(new Error('WebSocket connection closed'),{transport:true}));
+  if(automationOn)stopAutomation('Connection lost');
+  log('Connection to '+c.account.account_id+' lost. Automation stopped. No order will be re-sent automatically.');
+  renderStatus();
+  if(reconnectAttempts>=3){setStatus('Disconnected from '+c.account.account_id+'. Press CONNECT.');log('Automatic reconnection gave up after 3 attempts. Check open contracts on Deriv.');return;}
+  const delay=[2000,5000,10000][reconnectAttempts++];
+  setStatus('Connection lost. Reconnecting to the SAME account ('+c.account.account_id+') in '+delay/1000+'s…');
+  clearTimeout(reconnectTimer);
+  reconnectTimer=setTimeout(async()=>{if(conn||connecting)return;if(c.account.account_id!==selectedAccountId||c.account.account_type!==selectedType)return;connecting=true;renderStatus();try{await openAccount(c.account,{reconnect:true});}catch(e){log('Reconnect failed: '+e.message);if(!conn){setStatus('Disconnected. Press CONNECT.');}}finally{connecting=false;renderStatus();}},delay);
+}
+// After a reconnect: resubscribe to contracts we are tracking and find any purchase whose confirmation was lost.
+async function resumeTracking(){
+  const pair=activePair;if(!pair)return;
+  if(pair.accountId!==conn.account.account_id){log('Tracked pair belongs to a different account; not resuming its tracking here.');return;}
+  for(const leg of Object.values(pair.legs))if(leg.contractId&&!leg.settled)watchContract(leg.contractId);
+  if(Object.values(pair.legs).some(l=>l.status==='unknown'))await reconcileUnknownLegs(pair);
+}
+async function reconcileUnknownLegs(pair){
+  let list=[];try{const r=await send({portfolio:1});list=(r.portfolio&&r.portfolio.contracts)||[];}catch(e){log('Could not read open positions to reconcile: '+e.message);return;}
+  const used=new Set(Object.values(pair.legs).map(l=>String(l.contractId||'')));
+  for(const leg of Object.values(pair.legs)){if(leg.status!=='unknown')continue;
+    const match=list.find(x=>!used.has(String(x.contract_id))&&String(x.contract_type||'').toUpperCase()===leg.contractType&&Number(x.purchase_time||0)>=Math.floor(pair.sentAt/1000)-10);
+    if(match){leg.contractId=String(match.contract_id);leg.status='open';leg.buyPrice=Number(match.buy_price);used.add(leg.contractId);log(leg.label+' leg was in fact purchased (found on Deriv after reconnect): contract '+leg.contractId+'.');watchContract(leg.contractId);}
+    else log(leg.label+' leg not found among open positions. It was most likely NOT purchased (a very short contract could also have already settled — check your Deriv statement).');}
+  evaluatePairOutcome(pair);renderLegs();
+}
+async function subscribeTicks(){if(tickSubscription||!isLive())return;const c=conn,sym=$('symbol').value;
+  if(c.tickRequest){await c.tickRequest;if(c===conn&&sym===$('symbol').value&&sym!==c.feedSymbol)return subscribeTicks();return;}
+  c.feedSymbol=sym;
+  c.tickRequest=(async()=>{try{const r=await send({ticks:sym,subscribe:1},15000,c),subId=r.subscription?.id||null;
+    if(c!==conn)return;
+    if(sym!==$('symbol').value){if(subId)await send({forget:subId},15000,c);return;}
+    tickSubscription=subId;if(r.tick?.symbol===sym){currentPrice=Number(r.tick.quote);$('price').textContent=String(currentPrice);}
+    log('Live price feed subscribed for '+sym+'.');kcMarketStatus(sym);kcFeed(sym,subId,r.tick);
+  }catch(e){if(c!==conn||sym!==$('symbol').value)return;log('Price feed error: '+e.message);kcMarketStatus(sym,e);kcFeed(sym,null,null,'Live feed unavailable: '+e.message);}
+  })();
+  try{await c.tickRequest;}finally{c.tickRequest=null;}}
+
+// ---------- account switching ----------
+async function switchAccount(type,accountId){
+  if(connecting){log('Please wait: a connection is already in progress.');renderStatus();return;}
+  const inFlight=activePair&&Object.values(activePair.legs).some(l=>['quoting','quoted','sending'].includes(l.status));
+  if(inFlight){log('Cannot switch accounts while a purchase is being sent. Wait for Deriv to confirm.');renderStatus();return;}
+  const candidates=accounts.filter(a=>a.account_type===type);
+  if(isLive()&&conn.account.account_type===type&&(!accountId||conn.account.account_id===accountId))return;
+  if(!accounts.length){selectedType=type;selectedAccountId=null;populateAccountSelect();renderStatus();log(type.toUpperCase()+' selected. Press CONNECT.');return;}
+  if(!candidates.length){log('This Deriv login has no '+type.toUpperCase()+' Options account.');renderStatus();return;}
+  const target=candidates.find(a=>a.account_id===accountId)||candidates[0];
+  if(automationOn){stopAutomation('Account switch requested');}
+  clearTimeout(cycleTimer);
+  const openLegs=activePair?Object.values(activePair.legs).filter(l=>l.contractId&&!l.settled):[];
+  if(openLegs.length&&!confirm('Contract(s) '+openLegs.map(l=>l.contractId).join(', ')+' are still open on '+activePair.accountId+'. They will keep running on Deriv but KIPCORE will stop tracking them after the switch. Continue?')){log('Account switch cancelled.');populateAccountSelect();renderStatus();return;}
+  if(type==='real'&&!confirm('Switch to REAL account '+target.account_id+' ('+target.currency+', last balance '+Number(target.balance).toFixed(2)+')?\n\nAll trades after this point use REAL MONEY. Automation is stopped and will not restart by itself.')){log('Switch to REAL cancelled. Staying on '+(conn?conn.account.account_id:'current selection')+'.');populateAccountSelect();renderStatus();return;}
+  if(openLegs.length){activePair=null;cycleBusy=false;renderLegs();}
+  selectedType=type;selectedAccountId=target.account_id;
+  sessionNet=0;completedPairs=0;martingaleLevel=0;currentStakes=[...baseStakes];
+  clearHalt(true);
+  log('Switching to '+type.toUpperCase()+' account '+target.account_id+'. Session counters reset for the new account.');
+  connecting=true;closeConnection('account switch');populateAccountSelect();renderStatus();updateMetrics();
+  try{await loadAccounts();const fresh=accounts.find(a=>a.account_id===target.account_id&&a.account_type===type);if(!fresh)throw new Error('Account '+target.account_id+' is no longer available.');await openAccount(fresh);}
+  catch(e){handleConnectError(e);}
+  finally{connecting=false;renderStatus();}
+}
+
+// ---------- trading ----------
+function validateInputs(){if(!isLive())throw new Error('Connect and verify the selected Deriv account first.');if(!kcLiveCatalogue||!kcLiveCatalogue.some(x=>x.symbol===$('symbol').value))throw new Error('Trading is blocked: select a market from the current live Deriv catalogue first.');if(! $('c1').value||!$('c2').value)throw new Error('Choose both contract types.');normalizeBarrierInputs();validateTradeTypes();for(let i=1;i<=2;i++){const duration=Number($('duration'+i).value);if(!Number.isFinite(duration)||duration<1)throw new Error('Position '+i+' duration must be at least 1.');}for(let i=1;i<=2;i++){const s=Number($('s'+i).value);if(!Number.isFinite(s)||s<=0)throw new Error('Position '+i+' stake must be greater than zero.');const type=$('c'+i).value,barrier=$('b'+i).value.trim();if(BARRIER_TYPES.includes(type)&&!barrier)throw new Error('Position '+i+' ('+type+') requires a barrier.');if(DIGIT_TYPES.includes(type)&&(!/^\d$/.test(barrier)))throw new Error('Position '+i+' digit barrier must be one digit from 0 to 9.');if(barrier&&!/^[+-]?\d+(\.\d+)?$/.test(barrier))throw new Error('Position '+i+' barrier must be a number.');}validateExtraContractInputs();}
+// Re-verifies, over the live socket, that we are on the selected account. Called before EVERY purchase.
+async function verifyBeforeTrade(c){
+  if(!c||c!==conn||!isLive(c))throw new Error('Not connected to the selected account.');
+  if(c.account.account_id!==selectedAccountId||c.account.account_type!==selectedType||c.wsType!==selectedType)throw new Error('Selected account and live connection do not match. Trade blocked.');
+  return verifyAccount(c);
+}
+function proposalRequest(n,stake,currency,barriers){const req={proposal:1,amount:Number(Number(stake).toFixed(2)),basis:'stake',contract_type:$('c'+n).value,currency,underlying_symbol:$('symbol').value,duration:Number($('duration'+n).value),duration_unit:$('unit'+n).value};const b=barriers?.out[0]??$('b'+n).value.trim();if(b)req.barrier=b;applyExtraContractParams(req,barriers?.out[1]??$('lb'+n).value.trim());return req;}
+async function watchContract(contractId){try{const r=await send({proposal_open_contract:1,contract_id:Number(contractId),subscribe:1});if(r.proposal_open_contract)handleContractUpdate(r.proposal_open_contract);}catch(e){log('Could not monitor contract '+contractId+': '+e.message+'. Check the Deriv account manually.');}}
+function handleContractUpdate(c){const id=String(c.contract_id||'');if(!id)return;const pair=activePair;if(!pair)return;const leg=Object.values(pair.legs).find(l=>l.contractId===id);if(!leg)return;
+  if(c.is_sold||c.status==='won'||c.status==='lost'||c.status==='sold'){if(!leg.settled){leg.settled=true;leg.profit=Number(c.profit)||0;leg.status=c.status==='won'||c.status==='lost'||c.status==='sold'?c.status:'sold';log(leg.label+' leg (Position #'+leg.n+', contract '+id+') settled: '+leg.status+', result '+money(leg.profit,pair.currency)+'.');pair.profit+=leg.profit;sessionNet+=leg.profit;updateMetrics();renderLegs();checkPairFinished(pair);}}
+  else{leg.liveProfit=c.profit!=null?Number(c.profit):leg.liveProfit;leg.validToSell=!!c.is_valid_to_sell;renderLegs();}}
+
+async function runPair(source='manual'){
+  if(cycleBusy)throw new Error('A pair is already being processed.');
+  if(entriesHalted)throw new Error('Entries are halted: '+haltReason+'. Resolve it in the recovery panel first.');
+  cycleBusy=true;updateButtons();clearTimeout(cycleTimer); // lock FIRST so a double click cannot start a second pair
+  const c=conn;
+  let pair=null;
+  try{
+    validateInputs();
+    const stakes=source==='manual'?[Number($('s1').value),Number($('s2').value)]:[...currentStakes];
+    pair={id:++pairSeq,source,accountId:c.account.account_id,accountType:c.account.account_type,currency:c.account.currency,profit:0,startedAt:Date.now(),sentAt:0,confirmed:false,partial:false,legs:{}};
+    for(const def of LEGS)pair.legs[def.key]={...def,stake:stakes[def.n-1],contractType:$('c'+def.n).value,barrier:$('b'+def.n).value.trim(),barrier2:$('lb'+def.n).value.trim(),status:'quoting',contractId:null,settled:false,profit:0};
+    activePair=pair;renderLegs();
+    log('Starting '+source+' pair #'+pair.id+' on '+pair.accountType.toUpperCase()+' account '+pair.accountId+'.');
+    // Both legs are quoted and bought on the SAME authenticated socket (c); each leg keeps its own duration in its proposal.
+    // 1) Verify the account and quote both legs all in parallel (no extra round-trip). If anything fails, NOTHING is bought.
+    const quoteRequests=LEGS.map(def=>proposalRequest(def.n,stakes[def.n-1],pair.currency));
+    const checks=await Promise.allSettled([...quoteRequests.map(request=>send(request,15000,c)),verifyBeforeTrade(c)]);
+    const verified=checks.pop();
+    const quotes=checks;
+    if(verified.status==='rejected'){for(const l of Object.values(pair.legs))l.status='notsent';throw verified.reason;}
+    const balance=verified.value;
+    const quoteErr=quotes.map((q,i)=>q.status==='rejected'?LEGS[i].label+': '+q.reason.message:(!q.value.proposal?.id?LEGS[i].label+': no quote returned':null)).filter(Boolean);
+    if(quoteErr.length){for(const l of Object.values(pair.legs))l.status='notsent';throw new Error('Quote failed, so neither leg was bought ('+quoteErr.join('; ')+').');}
+    LEGS.forEach((def,i)=>{pair.legs[def.key].proposal=quotes[i].value.proposal;pair.legs[def.key].status='quoted';});
+    const total=LEGS.reduce((s,def)=>s+Number(pair.legs[def.key].proposal.ask_price),0);
+    if(Number.isFinite(balance)&&total>balance){for(const l of Object.values(pair.legs))l.status='notsent';throw new Error('Insufficient balance for both legs ('+money(total,pair.currency)+' needed, '+money(balance,pair.currency)+' available). Neither leg was bought.');}
+    // 2) Final synchronous safety check, then send BOTH buy orders back-to-back without yielding.
+    if(c!==conn||!isLive(c)||c.account.account_id!==selectedAccountId||c.account.account_type!==selectedType){for(const l of Object.values(pair.legs))l.status='notsent';throw new Error('Account changed or connection dropped before sending. Neither leg was bought.');}
+    const simulate=$('simFail').checked&&c.account.account_type==='demo'&&c.wsType==='demo'&&selectedType==='demo';
+    const buyReqs=LEGS.map(def=>{const p=pair.legs[def.key].proposal;let price=Number(p.ask_price);if(simulate&&def.key==='sell')price=0;return {buy:p.id,price};});
+    pair.sentAt=Date.now();
+    // Both buy writes go out on the same socket in one synchronous block; the BUY reply is NOT awaited before the SELL write.
+    const fired=sendConcurrent(buyReqs,20000,c);const promises=fired.promises;
+    {const [firstSent,secondSent]=fired.sentAt;if(Number.isFinite(firstSent)&&Number.isFinite(secondSent))log('BUY BOTH timing: '+(secondSent-firstSent).toFixed(3)+' ms between browser socket write attempts (not Deriv opening times).');}
+    for(const def of LEGS)pair.legs[def.key].status='sending';
+    renderLegs();
+    log('Both buy orders sent together'+(simulate?' (TEST: SELL leg deliberately priced to be rejected by Deriv)':'')+'. Waiting for Deriv to confirm BOTH…');
+    const results=await Promise.allSettled(promises);
+    results.forEach((r,i)=>{const leg=pair.legs[LEGS[i].key];
+      if(r.status==='fulfilled'&&r.value.buy?.contract_id){leg.contractId=String(r.value.buy.contract_id);leg.buyPrice=Number(r.value.buy.buy_price);leg.status='open';if(Number.isFinite(Number(r.value.buy.balance_after))&&c===conn){c.balance=Number(r.value.buy.balance_after);}log(leg.label+' leg (Position #'+leg.n+', '+leg.contractType+') CONFIRMED by Deriv: contract '+leg.contractId+', price '+money(leg.buyPrice,pair.currency)+'.');}
+      else if(r.status==='rejected'&&r.reason&&r.reason.deriv){leg.status='failed';leg.error=r.reason.message;log(leg.label+' leg (Position #'+leg.n+') FAILED — Deriv rejected the purchase: '+leg.error);}
+      else{leg.status='unknown';leg.error=r.status==='rejected'?r.reason.message:'Deriv reply had no contract ID';log(leg.label+' leg (Position #'+leg.n+') UNCONFIRMED: '+leg.error+'. It will NOT be re-sent.');}});
+    renderLegs();renderStatus();
+    logOpeningTimes(pair,results,fired);
+    for(const leg of Object.values(pair.legs))if(leg.contractId)watchContract(leg.contractId);
+    evaluatePairOutcome(pair);
+  }catch(e){
+    if(pair&&!Object.values(pair.legs).some(l=>l.contractId||l.status==='unknown')){for(const l of Object.values(pair.legs))if(['quoting','quoted','sending'].includes(l.status))l.status='notsent';renderLegs();cycleBusy=false;updateButtons();}
+    else if(!pair){cycleBusy=false;updateButtons();}
+    throw e;
+  }
+}
+// Reports each contract's own Deriv-recorded purchase time and transaction ID, plus the measured gap between the two
+// confirmations. Deriv stamps purchase_time/start_time in whole epoch seconds, so the server-side difference is only
+// exact to 1000 ms; it is never reported as "identical" — a 0 ms server difference means "same second", nothing finer.
+function logOpeningTimes(pair,results,fired){
+  const info=results.map((r,i)=>{const b=r.status==='fulfilled'&&r.value.buy?r.value.buy:null;const leg=pair.legs[LEGS[i].key];
+    const pt=Number(b?.purchase_time??NaN),st=Number(b?.start_time??NaN),rx=fired.receivedAt[i],tx=fired.sentAt[i];
+    leg.serverPurchaseTime=Number.isFinite(pt)?pt:null;leg.serverStartTime=Number.isFinite(st)?st:null;leg.transactionId=b&&b.transaction_id!=null?String(b.transaction_id):null;leg.confirmedAfterMs=Number.isFinite(rx)&&Number.isFinite(tx)?rx-tx:null;
+    if(b)log(LEGS[i].label+' contract '+leg.contractId+' — Deriv server purchase time '+(Number.isFinite(pt)?new Date(pt*1000).toISOString().slice(11,19)+' UTC ('+pt+')':'not returned')+(Number.isFinite(st)&&st!==pt?', start time '+new Date(st*1000).toISOString().slice(11,19)+' UTC ('+st+')':'')+(leg.transactionId?', transaction '+leg.transactionId:'')+(leg.confirmedAfterMs!=null?', confirmation received '+leg.confirmedAfterMs.toFixed(1)+' ms after submission':'')+'.');
+    return {pt,st,rx,tx:leg.transactionId};});
+  if(!info.every(x=>Number.isFinite(x.pt)))return;
+  const serverDiffMs=Math.abs(info[1].pt-info[0].pt)*1000,startDiffMs=Number.isFinite(info[0].st)&&Number.isFinite(info[1].st)?Math.abs(info[1].st-info[0].st)*1000:null,rxDiff=Math.abs(info[1].rx-info[0].rx);
+  const first=info[0].rx<=info[1].rx?'BUY':'SELL';
+  pair.openingDiffMs={server:serverDiffMs,start:startDiffMs,confirmations:rxDiff};
+  log('Deriv purchase timestamps: '+(serverDiffMs===0?'same server second — not proof of identical opening times.':(serverDiffMs/1000)+' s apart (different server seconds).')+(startDiffMs!=null&&startDiffMs!==serverDiffMs?' Contract start timestamps differ by '+(startDiffMs/1000)+' s.':''));
+  log('Measured gap between the two Deriv confirmations: '+rxDiff.toFixed(1)+' ms ('+(rxDiff===0?'order not distinguishable by the browser clock':first+' confirmation arrived first')+(info[0].tx&&info[1].tx?'; transaction IDs '+info[0].tx+' / '+info[1].tx:'')+'). This measures reply arrival in the browser, not how far apart the contracts opened.');
+}
+// Decides whether the pair is a confirmed hedge, a partial pair, or nothing at all.
+function evaluatePairOutcome(pair){
+  const legs=Object.values(pair.legs);
+  const open=legs.filter(l=>l.contractId),failed=legs.filter(l=>l.status==='failed'),unknown=legs.filter(l=>l.status==='unknown');
+  if(open.length===legs.length){pair.partial=false;if(!pair.confirmed){pair.confirmed=true;log('PAIR #'+pair.id+' OPENED — Deriv confirmed BOTH contracts: BUY '+pair.legs.buy.contractId+' / SELL '+pair.legs.sell.contractId+'.');}hideRecovery();updateButtons();return;}
+  if(open.length===0&&unknown.length===0){activePair=pair;cycleBusy=false;updateButtons();if(automationOn)stopAutomation('Both legs were rejected by Deriv');log('Pair #'+pair.id+': neither contract was purchased.');return;}
+  pair.partial=true;
+  const reason=unknown.length&&!failed.length?'a purchase was not confirmed':'only one leg of the pair was purchased';
+  haltEntries('Pair #'+pair.id+': '+reason);
+  showRecovery(pair);
+}
+function checkPairFinished(pair){if(activePair!==pair)return;const opened=Object.values(pair.legs).filter(l=>l.contractId);if(!opened.length||opened.some(l=>!l.settled))return;if(Object.values(pair.legs).some(l=>l.status==='unknown'))return;finishPair(pair);}
+function finishPair(pair){if(activePair!==pair)return;
+  if(pair.partial||!pair.confirmed){log('UNMATCHED CONTRACT SETTLED — pair #'+pair.id+' was NOT a complete hedge. Result: '+money(pair.profit,pair.currency)+'. Session net: '+money(sessionNet)+'. Entries remain halted until you press Resume entries.');cycleBusy=false;showRecovery(pair);updateMetrics();return;}
+  completedPairs++;log('PAIR COMPLETE — combined result: '+money(pair.profit,pair.currency)+'. Session net: '+money(sessionNet)+'.');
+  if(automationOn&&$('marti').checked){if(pair.profit<0){const max=Math.max(0,Math.min(5,Number($('maxLevel').value)||0));if(martingaleLevel<max){martingaleLevel++;const mult=Math.max(1,Math.min(5,Number($('multiplier').value)||2));currentStakes=baseStakes.map(x=>Number((x*Math.pow(mult,martingaleLevel)).toFixed(2)));log('Martingale level '+martingaleLevel+'; next stakes '+currentStakes.map(x=>money(x)).join(' / ')+'.');}else if($('afterMax').value==='reset'){martingaleLevel=0;currentStakes=[...baseStakes];log('Martingale max reached; stakes reset.');}else{stopAutomation('Martingale maximum level reached');}}else{martingaleLevel=0;currentStakes=[...baseStakes];}}
+  cycleBusy=false;updateMetrics();
+  if($('risk').checked){const target=Number($('target').value)||0,stop=Number($('stop').value)||0;if(target>0&&sessionNet>=target){stopAutomation('Target profit reached');return;}if(stop>0&&sessionNet<=-stop){stopAutomation('Stop loss reached');return;}}
+  const maxPairs=Number($('number1').value)||0;if(maxPairs>0&&completedPairs>=maxPairs){stopAutomation('Maximum pair count reached');return;}
+  if(automationOn){if(waitingExternal){updateMetrics();return;}scheduleNext();}}
+function scheduleNext(){clearTimeout(cycleTimer);const delays=[];for(const [id,box] of [['x1','trigger1'],['x2','trigger2'],['x3','trigger3']])if($(box).checked){const d=Number($(id).value);if(Number.isFinite(d)&&d>=1)delays.push(d);}if(!delays.length){stopAutomation('No automatic trigger is enabled');return;}const seconds=Math.min(...delays);log('Next pair scheduled in '+seconds+' second(s).');cycleTimer=setTimeout(()=>{if(automationOn&&!waitingExternal&&!cycleBusy&&!entriesHalted)runPair('automatic').catch(e=>{log('Automatic pair error: '+e.message);stopAutomation('Trading error');});},seconds*1000);}
+function stopAutomation(reason='Stopped by user'){const was=automationOn;automationOn=false;waitingExternal=false;clearTimeout(cycleTimer);$('activate').textContent='START AUTOMATION';if(was||reason==='Stopped by user')log('Automation stopped: '+reason+'.');updateMetrics();}
+
+// ---------- incomplete pair handling ----------
+function haltEntries(reason){entriesHalted=true;haltReason=reason;clearTimeout(cycleTimer);if(automationOn)stopAutomation('Entries halted — '+reason);log('NEW ENTRIES HALTED: '+reason+'. This is NOT a complete hedge.');updateMetrics();}
+function clearHalt(silent){entriesHalted=false;haltReason='';hideRecovery();if(!silent)log('Entries resumed by user.');updateMetrics();}
+function unmatched(pair){const legs=Object.values(pair.legs);const opened=legs.filter(l=>l.contractId);const missing=legs.filter(l=>!l.contractId);return {opened,missing};}
+function showRecovery(pair){const {opened,missing}=unmatched(pair);const d=$('recDetail');const lines=[];
+  for(const l of missing)lines.push((l.status==='unknown'?'UNCONFIRMED':'FAILED')+': '+l.label+' leg (Position #'+l.n+', '+l.contractType+')'+(l.error?' — '+l.error:''));
+  for(const l of opened)lines.push((l.settled?'SETTLED':'OPEN, UNHEDGED')+': '+l.label+' leg (Position #'+l.n+') — contract ID '+l.contractId+(l.settled?' — result '+money(l.profit,pair.currency):''));
+  lines.push('Account: '+pair.accountType.toUpperCase()+' '+pair.accountId);
+  d.style.whiteSpace='pre-line';d.textContent=lines.join('\n');
+  const openUnmatched=opened.filter(l=>!l.settled);
+  $('recSell').disabled=!openUnmatched.length||!isLive()||pair.accountId!==(conn&&conn.account.account_id);
+  $('recBuyMissing').disabled=!openUnmatched.length||!missing.some(l=>l.status==='failed')||!isLive()||pair.accountId!==(conn&&conn.account.account_id);
+  $('recResume').disabled=openUnmatched.length>0&&!pair.confirmed;
+  $('recTitle').textContent=pair.confirmed?'HEDGE RECOVERED — press Resume entries to continue':'INCOMPLETE PAIR — NEW ENTRIES STOPPED';
+  $('recovery').classList.add('show');}
+function hideRecovery(){$('recovery').classList.remove('show');}
+$('recSell').addEventListener('click',async()=>{const pair=activePair;if(!pair)return;const leg=unmatched(pair).opened.find(l=>!l.settled);if(!leg)return;if(!confirm('Sell '+leg.label+' contract '+leg.contractId+' now at market price on '+pair.accountType.toUpperCase()+' account '+pair.accountId+'?'))return;$('recSell').disabled=true;try{await verifyBeforeTrade(conn);if(conn.account.account_id!==pair.accountId)throw new Error('Connected account differs from the contract account.');const st=await send({proposal_open_contract:1,contract_id:Number(leg.contractId)});const poc=st.proposal_open_contract||{};if(poc.is_sold){log('Contract '+leg.contractId+' is already closed.');handleContractUpdate(poc);return;}if(!poc.is_valid_to_sell)throw new Error('Deriv does not allow selling this contract right now'+(poc.validation_error?': '+poc.validation_error:'')+'. Keep it open or try again shortly.');const r=await send({sell:Number(leg.contractId),price:0});log('Sold unmatched '+leg.label+' contract '+leg.contractId+' for '+money(r.sell?.sold_for,pair.currency)+'. Waiting for final settlement…');}catch(e){log('Sell failed: '+e.message);}finally{showRecovery(pair);}});
+$('recBuyMissing').addEventListener('click',async()=>{const pair=activePair;if(!pair)return;const {opened,missing}=unmatched(pair);const leg=missing.find(l=>l.status==='failed');if(!leg||!opened.some(l=>!l.settled))return;if(!confirm('Buy the missing '+leg.label+' leg ('+leg.contractType+', stake '+money(leg.stake,pair.currency)+') with a FRESH quote on '+pair.accountType.toUpperCase()+' account '+pair.accountId+'? Entry price and expiry will differ from the open leg.'))return;$('recBuyMissing').disabled=true;try{const c=conn;await verifyBeforeTrade(c);if(c.account.account_id!==pair.accountId)throw new Error('Connected account differs from the pair account.');const req={proposal:1,amount:Number(Number(leg.stake).toFixed(2)),basis:'stake',contract_type:leg.contractType,currency:pair.currency,underlying_symbol:$('symbol').value,duration:Number($('duration'+leg.n).value),duration_unit:$('unit'+leg.n).value};if(leg.barrier)req.barrier=leg.barrier;applyExtraContractParams(req,leg.barrier2||'');const q=await send(req,15000,c);leg.status='sending';leg.error=null;renderLegs();let r;try{r=await send({buy:q.proposal.id,price:Number(q.proposal.ask_price)},20000,c);}catch(e){leg.status=e.deriv?'failed':'unknown';leg.error=e.message;throw e;}leg.contractId=String(r.buy.contract_id);leg.buyPrice=Number(r.buy.buy_price);leg.status='open';log('Missing '+leg.label+' leg bought: contract '+leg.contractId+'. Hedge recovered.');watchContract(leg.contractId);evaluatePairOutcome(pair);$('recovery').classList.add('show');showRecovery(pair);}catch(e){log('Buying the missing leg failed: '+e.message);renderLegs();showRecovery(pair);}});
+$('recPortfolio').addEventListener('click',async()=>{if(!isLive()){log('Connect to the account first to check open positions.');return;}try{const r=await send({portfolio:1});const list=(r.portfolio&&r.portfolio.contracts)||[];log('Open positions on '+conn.account.account_id+': '+(list.length?list.map(x=>'#'+x.contract_id+' '+(x.contract_type||'')+' '+money(x.buy_price)).join(', '):'none')+'.');if(activePair&&Object.values(activePair.legs).some(l=>l.status==='unknown'))await reconcileUnknownLegs(activePair);}catch(e){log('Could not read open positions: '+e.message);}});
+$('recResume').addEventListener('click',()=>{const pair=activePair;if(pair){const {opened}=unmatched(pair);const openUnmatched=opened.filter(l=>!l.settled);if(openUnmatched.length&&!pair.confirmed){log('An unmatched contract is still open. Sell it, complete the hedge, or wait for it to settle first.');return;}if(Object.values(pair.legs).some(l=>l.status==='unknown')&&!confirm('One purchase was never confirmed by Deriv. Have you checked your Deriv statement/open positions and are you sure nothing unexpected is open?'))return;if(pair.confirmed&&opened.some(l=>!l.settled)){pair.partial=false;clearHalt(false);log('Recovered hedge is tracked until it settles; new entries start after it settles.');return;}activePair=null;renderLegs();}cycleBusy=false;clearHalt(false);});
+
+// ---------- Combined Profit Monitor (added feature) ----------
+// Watches any number of contracts that the user opened MANUALLY on Deriv, selected by contract ID. It never buys.
+// Any contract type is accepted. Whether a contract can be sold early comes only from Deriv
+// (proposal_open_contract.is_valid_to_sell / validation_error, and the sell reply itself, which is authoritative).
+// Combined P/L = sum of every selected contract's P/L, in whole cents (open legs: live estimate; closed legs: Deriv-confirmed result).
+// Close rule: only when combined P/L >= target (default +0.10). Every open leg gets a MINIMUM sell price (Deriv `sell.price` = "minimum price
+// at which to sell"). The minimums add up to the purchase cost of the open legs plus the target, minus what closed legs already realised.
+// So Deriv refuses a sale rather than filling it lower. Sells go out back-to-back on one socket. Each reply is checked on its own, a partial close
+// is kept, and only the still-open legs are managed afterwards. Nothing is ever sold at "market" (price 0) unless the protected minimum is itself 0.
+const CPM_DEFAULT_TARGET_CENTS=10;
+const CPM_STALE_MS=2500,CPM_FRESH_MS=3000,CPM_RETRY_MS=1500,CPM_SELL_TIMEOUT=20000;
+// Display names only. They are never used to decide whether a contract may be monitored or sold.
+const CPM_TYPE_NAMES={CALL:'Rise',PUT:'Fall',CALLE:'Rise (allow equals)',PUTE:'Fall (allow equals)',HIGHER:'Higher',LOWER:'Lower',ONETOUCH:'Touch',NOTOUCH:'No Touch',EXPIRYRANGE:'Ends Between',EXPIRYMISS:'Ends Outside',EXPIRYRANGEE:'Ends Between (allow equals)',EXPIRYMISSE:'Ends Outside (allow equals)',RANGE:'Stays Between',UPORDOWN:'Goes Outside (leaves the range)',DIGITMATCH:'Digit Matches',DIGITDIFF:'Digit Differs',DIGITEVEN:'Digit Even',DIGITODD:'Digit Odd',DIGITOVER:'Digit Over',DIGITUNDER:'Digit Under',ACCU:'Accumulator',MULTUP:'Multiplier Up',MULTDOWN:'Multiplier Down',TURBOSLONG:'Turbos Long',TURBOSSHORT:'Turbos Short',VANILLALONGCALL:'Vanilla Call',VANILLALONGPUT:'Vanilla Put',ASIANU:'Asian Up',ASIAND:'Asian Down',TICKHIGH:'High Tick',TICKLOW:'Low Tick',RESETCALL:'Reset Call',RESETPUT:'Reset Put',RUNHIGH:'Only Ups',RUNLOW:'Only Downs',LBFLOATCALL:'Lookback Close-Low',LBFLOATPUT:'Lookback High-Close',LBHIGHLOW:'Lookback High-Low',CALLSPREAD:'Call Spread',PUTSPREAD:'Put Spread',SHARKFIN:'Sharkfin'};
+let cpm={state:'idle',legs:[],accountId:null,accountType:null,currency:null,conn:null,targetCents:CPM_DEFAULT_TARGET_CENTS,timer:null,paused:false,notice:'',closing:false,portfolio:[],offer:{},realisedCents:null};
+function cpmCents(v){return Math.round(Number(v)*100);}
+function cpmFmt(cents,c){return (cents>0?'+':'')+money(cents/100,c||cpm.currency||cur());}
+function cpmNum(v){if(v==null||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null;}
+function cpmEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function cpmActive(){return cpm.state==='monitoring';}
+function cpmConn(){return isLive()&&cpm.accountId&&conn.account.account_id===cpm.accountId?conn:null;}
+function cpmWait(ms){return new Promise(r=>setTimeout(r,ms));}
+function cpmLeg(id){return cpm.legs.find(l=>l.contractId===String(id));}
+function cpmIsClosedPoc(p){return !!(p&&(p.is_sold||['sold','won','lost','cancelled'].includes(p.status)));}
+// A leg is out of the selling decision once it has a sale receipt, a final Deriv status, or a sell request in flight.
+function cpmLegOpen(l){return !l.final&&!l.sell&&!l.sellInFlight;}
+function cpmNewLeg(id){return {contractId:String(id),contractType:'',typeName:'',symbol:'',buyPrice:null,bid:null,profit:null,payout:null,dateStart:null,dateExpiry:null,purchaseTime:null,tickCount:null,ticksPassed:null,maxTicks:null,longcode:'',validToSell:false,validationError:'',validationCode:'',isExpired:false,derivStatus:'open',lastUpdate:0,subId:null,polling:false,phase:'open',sellInFlight:false,sell:null,sellError:null,sellErrorCode:null,lastSellAttempt:0,minPrice:null,final:null,verified:false,loggedFinal:false};}
+// Copies Deriv's proposal_open_contract fields onto the leg.
+function cpmApply(l,p){
+  if(p.contract_type)l.contractType=String(p.contract_type).toUpperCase();
+  l.typeName=CPM_TYPE_NAMES[l.contractType]||l.contractType||'Unknown type';
+  const sym=p.underlying_symbol||p.underlying;if(sym)l.symbol=String(sym);if(p.display_name)l.symbolName=String(p.display_name);
+  for(const [k,f] of [['buyPrice','buy_price'],['bid','bid_price'],['profit','profit'],['payout','payout'],['dateStart','date_start'],['dateExpiry','date_expiry'],['purchaseTime','purchase_time'],['tickCount','tick_count']]){const n=cpmNum(p[f]);if(n!=null)l[k]=n;}
+  if(cpmNum(p.tick_passed)!=null)l.ticksPassed=Number(p.tick_passed);else if(Array.isArray(p.tick_stream))l.ticksPassed=p.tick_stream.length;
+  if(p.validation_params&&cpmNum(p.validation_params.max_ticks)!=null)l.maxTicks=Number(p.validation_params.max_ticks);
+  if(p.longcode)l.longcode=String(p.longcode);
+  l.validToSell=!!p.is_valid_to_sell;l.validationError=p.validation_error?String(p.validation_error):'';l.validationCode=p.validation_error_code?String(p.validation_error_code):'';
+  l.isExpired=!!p.is_expired;l.derivStatus=p.status?String(p.status):(p.is_sold?'sold':'open');l.lastUpdate=Date.now();
+  if(cpmIsClosedPoc(p)){l.final={status:p.status&&p.status!=='open'?String(p.status):'sold',profit:cpmNum(p.profit),sellPrice:cpmNum(p.sell_price),sellTime:cpmNum(p.sell_time)};if(l.sell)l.verified=true;l.phase=l.final.status==='sold'?'sold':'settled';}
+  else if(l.isExpired&&!l.sell)l.phase='expired';
+  else if(!l.sell&&!l.sellInFlight)l.phase='open';}
+// P/L of one leg in cents. Closed legs use Deriv-confirmed figures; open legs use the more conservative of Deriv's profit and bid - buy.
+function cpmLegPL(l){
+  if(l.final){if(l.final.status==='sold'&&l.final.sellPrice!=null&&l.buyPrice!=null)return {cents:cpmCents(l.final.sellPrice)-cpmCents(l.buyPrice),realised:true};if(l.final.profit!=null)return {cents:cpmCents(l.final.profit),realised:true};}
+  if(l.sell&&l.buyPrice!=null)return {cents:cpmCents(l.sell.soldFor)-cpmCents(l.buyPrice),realised:true};
+  if(l.profit==null)return null;let c=cpmCents(l.profit);if(l.bid!=null&&l.buyPrice!=null)c=Math.min(c,cpmCents(l.bid)-cpmCents(l.buyPrice));return {cents:c,realised:false};}
+function cpmPLc(l){const r=cpmLegPL(l);return r?r.cents:0;}
+function cpmTotals(){let est=0,real=0,nReal=0,missing=false;for(const l of cpm.legs){const r=cpmLegPL(l);if(!r){missing=true;continue;}est+=r.cents;if(r.realised){real+=r.cents;nReal++;}}return {est:missing?null:est,real,nReal};}
+// ---- durations ----
+function cpmDur(sec){sec=Math.max(0,Math.round(sec));if(sec<60)return sec+'s';if(sec<3600)return Math.floor(sec/60)+'m '+(sec%60)+'s';if(sec<86400)return Math.floor(sec/3600)+'h '+Math.floor(sec%3600/60)+'m';return Math.floor(sec/86400)+'d '+Math.floor(sec%86400/3600)+'h '+Math.floor(sec%3600/60)+'m';}
+function cpmUnitOf(sec){return sec<60?'seconds':sec<3600?'minutes':sec<86400?'hours':'days';}
+// Returns {original, remaining, expiry, kind}. Kind is 'ticks', 'seconds', 'minutes', 'hours', 'days', or 'open-ended', from Deriv's own fields.
+function cpmDurationInfo(l,nowSec=Date.now()/1000){
+  const t=l.contractType;
+  if(t==='ACCU'){const max=l.maxTicks||l.tickCount;return {kind:'ticks',original:'No fixed duration'+(max?' (up to '+max+' ticks)':''),remaining:l.ticksPassed!=null?(l.ticksPassed+' ticks passed'+(max?', at most '+Math.max(0,max-l.ticksPassed)+' left':'')):'Not supplied by Deriv',expiry:'When a barrier is touched'+(max?' or after '+max+' ticks':'')+', or when sold'};}
+  if(l.tickCount!=null&&l.tickCount>0){const left=l.ticksPassed!=null?Math.max(0,l.tickCount-l.ticksPassed):null;return {kind:'ticks',original:l.tickCount+' ticks',remaining:left!=null?left+' ticks ('+l.ticksPassed+' of '+l.tickCount+' received)':'Not supplied by Deriv yet',expiry:'After the final tick'};}
+  if(l.dateExpiry==null)return {kind:'open-ended',original:'No fixed expiry'+(/^MULT/.test(t)?' (multiplier)':''),remaining:'Open until sold, stopped out or cancelled',expiry:'None'};
+  const start=l.dateStart!=null?l.dateStart:l.purchaseTime,total=start!=null?l.dateExpiry-start:null,left=l.dateExpiry-nowSec;
+  return {kind:total!=null?cpmUnitOf(total):'seconds',original:total!=null?cpmDur(total)+' ('+cpmUnitOf(total)+')':'Unknown start time',remaining:left>0?cpmDur(left):'Expired',expiry:new Date(l.dateExpiry*1000).toLocaleString()};}
+// ---- contracts_for (what the symbol offers: category, expiry types, duration range) ----
+function cpmLoadOffer(sym){if(!sym||cpm.offer[sym]||!isLive())return;cpm.offer[sym]={loading:true};
+  send({contracts_for:sym},15000).then(r=>{cpm.offer[sym]={list:(r.contracts_for&&r.contracts_for.available)||[]};}).catch(e=>{cpm.offer[sym]={error:e.message};}).finally(cpmRender);}
+function cpmOfferText(l){const o=cpm.offer[l.symbol];if(!o||o.loading)return 'checking contracts_for…';if(o.error)return 'contracts_for unavailable ('+o.error+')';
+  const rows=o.list.filter(a=>String(a.contract_type).toUpperCase()===l.contractType);if(!rows.length)return l.contractType+' is not in the current contracts_for offering for '+l.symbol+' (the contract itself is still read from Deriv)';
+  const cat=rows[0].contract_category||'';return (cat?cat+' · ':'')+rows.map(a=>(a.expiry_type||'?')+' '+(a.min_contract_duration||'?')+'–'+(a.max_contract_duration||'?')).join(', ');}
+// Plain-language reason for a Deriv sell refusal. The exact Deriv message and code are always shown next to it.
+function cpmExplain(msg,code){const s=String(msg||'')+' '+String(code||'');
+  if(/not offered|resale|cannot be sold|not.*sell/i.test(s))return 'Deriv does not allow this contract to be sold at the moment (some contract types and durations can only run to expiry, and resale can pause close to expiry or when the market is volatile).';
+  if(/price|moved|changed/i.test(s))return 'The sell price moved below the protected minimum, so Deriv refused instead of selling lower. Monitoring continues.';
+  if(/sold|expired|settled|closed/i.test(s))return 'The contract is no longer open on Deriv.';
+  if(/timed out|not connected/i.test(s))return 'No reply from Deriv, so the result is unknown until Deriv is asked again.';
+  return 'Deriv refused the sale. See the Deriv message.';}
+
+// ---- adding / removing contracts ----
+async function cpmAdd(rawId){
+  const id=String(rawId||'').trim();
+  if(!isLive())throw new Error('connect to your Deriv account first.');
+  if(!/^\d+$/.test(id))throw new Error('enter a contract ID (digits only, as shown in your Deriv positions).');
+  if(cpm.closing)throw new Error('a combined close is in progress. Wait for it to finish.');
+  if(cpm.state==='done')cpmClear(true);
+  if(cpm.accountId&&cpm.legs.length&&conn.account.account_id!==cpm.accountId)throw new Error('the selected contracts belong to account '+cpm.accountId+'. Remove them first.');
+  if(cpmLeg(id))throw new Error('contract '+id+' is already selected.');
+  const c=conn;let p;
+  try{p=(await send({proposal_open_contract:1,contract_id:Number(id)},15000,c)).proposal_open_contract;}catch(e){throw new Error('Deriv could not return contract '+id+' on account '+c.account.account_id+': '+e.message+(e.code?' ['+e.code+']':''));}
+  if(!p||String(p.contract_id||'')!==id)throw new Error('contract '+id+' was not found on the connected account '+c.account.account_id+'.');
+  if(cpmIsClosedPoc(p))throw new Error('contract '+id+' is already closed on Deriv (status "'+(p.status||'sold')+'"). Closed contracts cannot be monitored.');
+  if(p.is_expired)throw new Error('contract '+id+' has already expired on Deriv and is waiting for settlement. It cannot be sold.');
+  if(c!==conn||!isLive(c))throw new Error('the connection changed while checking the contract.');
+  if(cpmLeg(id))throw new Error('contract '+id+' is already selected.');
+  if(!cpm.legs.length){cpm.accountId=c.account.account_id;cpm.accountType=c.account.account_type;cpm.currency=c.account.currency;cpm.conn=c;}
+  const l=cpmNewLeg(id);cpmApply(l,p);cpm.legs.push(l);
+  cpmSubscribe(l,c);cpmLoadOffer(l.symbol);if(!cpm.timer)cpm.timer=setInterval(cpmWatchdog,1000);
+  const d=cpmDurationInfo(l);
+  log('Combined monitor: added contract '+id+' — '+l.typeName+' ('+l.contractType+')'+(l.symbol?' on '+l.symbol:'')+', buy price '+money(l.buyPrice,cpm.currency)+', duration '+d.original+'. Resale right now: '+(l.validToSell?'yes (Deriv reports it can be sold)':'NO'+(l.validationError?' — Deriv: "'+l.validationError+'"':''))+'.'+(cpm.state==='monitoring'?' It is now part of the running combined target.':''));
+  cpmEvaluate();return l;}
+async function cpmAddMany(ids){const errs=[];for(const id of ids){try{await cpmAdd(id);}catch(e){errs.push(e.message);log('Combined monitor: '+e.message);}}cpmRender();return errs;}
+function cpmForget(l){const c=cpmConn();const tracked=activePair&&Object.values(activePair.legs).some(x=>x.contractId===l.contractId&&!x.settled); // still streamed for the BUY BOTH tracker
+  if(l.subId&&c&&!tracked)send({forget:l.subId},10000,c).catch(()=>{});l.subId=null;}
+// Removes a contract from monitoring. It is NEVER sold by this.
+function cpmRemove(id){const l=cpmLeg(id);if(!l)return false;
+  if(cpm.closing||l.sellInFlight){log('Combined monitor: contract '+id+' cannot be removed while its sell request is in progress.');return false;}
+  if(cpm.state==='monitoring'&&(l.sell||l.final)){log('Combined monitor: contract '+id+' is already closed and its confirmed result is part of this run. It stays in the list until the run ends or is stopped.');return false;}
+  cpmForget(l);cpm.legs=cpm.legs.filter(x=>x!==l);
+  log('Combined monitor: contract '+id+' removed from monitoring. It was NOT sold'+(l.final?' (it was already '+l.final.status+' on Deriv)':' and is still open on Deriv')+'.');
+  if(cpm.state==='monitoring'){const any=cpm.legs.some(x=>x.sell||x.final);if(cpm.legs.length<2&&!any)cpmStop('fewer than two contracts are left, and one contract is never closed on its own profit');}
+  if(!cpm.legs.length)cpmClear(true);cpmRender();return true;}
+function cpmClear(silent){if(cpm.closing)return;for(const l of cpm.legs)cpmForget(l);clearInterval(cpm.timer);
+  Object.assign(cpm,{state:'idle',legs:[],accountId:null,accountType:null,currency:null,conn:null,timer:null,paused:false,notice:'',realisedCents:null});if(!silent)log('Combined monitor: selection cleared. Nothing was sold.');cpmRender();}
+function cpmSubscribe(l,c){
+  send({proposal_open_contract:1,contract_id:Number(l.contractId),subscribe:1},15000,c)
+    .then(r=>{const id=r.subscription&&r.subscription.id;if(cpmLeg(l.contractId)===l&&!l.final)l.subId=id||null;else if(id)send({forget:id},10000,c).catch(()=>{});})
+    .catch(e=>{if(cpmLeg(l.contractId)!==l||e.code==='AlreadySubscribed')return; // another tracker already streams this contract to us
+      log('Combined monitor: live stream for contract '+l.contractId+' unavailable ('+e.message+'). Polling Deriv every few seconds instead.');});}
+function cpmPoll(l,c){if(l.polling)return Promise.resolve();l.polling=true;
+  return send({proposal_open_contract:1,contract_id:Number(l.contractId)},10000,c).then(r=>{if(r.proposal_open_contract)cpmOnContract(r.proposal_open_contract);}).catch(()=>{}).finally(()=>{l.polling=false;});}
+// Keeps prices fresh, follows reconnects, refuses account changes, and updates the remaining-time display.
+function cpmWatchdog(){if(!cpm.legs.length){clearInterval(cpm.timer);cpm.timer=null;return;}
+  if(!isLive()){if(!cpm.paused){cpm.paused=true;log('Combined monitor paused: not connected. Nothing is sold while disconnected. It resumes on the same account after reconnecting.');}cpmRender();return;}
+  if(conn.account.account_id!==cpm.accountId){if(cpm.closing)return;const was=cpm.accountId;if(cpm.state==='monitoring')cpmStop('the connected account changed to '+conn.account.account_id);cpmClear(true);log('Combined monitor: the selection for account '+was+' was cleared because the connected account changed. Nothing was sold.');return;}
+  if(cpm.conn!==conn){cpm.conn=conn;for(const l of cpm.legs)if(!l.final){l.subId=null;cpmSubscribe(l,conn);}if(cpm.paused)log('Combined monitor resumed on '+cpm.accountId+'.');}
+  cpm.paused=false;const now=Date.now();
+  for(const l of cpm.legs)if(!l.final&&!l.sellInFlight&&now-l.lastUpdate>CPM_STALE_MS)cpmPoll(l,conn);
+  cpmEvaluate();}
+// Called for every proposal_open_contract message on the live connection (stream updates and poll replies).
+function cpmOnContract(p){if(!p)return;const l=cpmLeg(p.contract_id||'');if(!l||(l.final&&l.loggedFinal))return;
+  cpmApply(l,p);
+  if(l.final&&!l.loggedFinal&&!l.sellInFlight){l.loggedFinal=true;const pl=cpmLegPL(l);
+    log('Combined monitor: contract '+l.contractId+' ('+l.contractType+') is '+l.final.status.toUpperCase()+' on Deriv'+(l.sell?' (confirms the monitor\'s sale)':l.final.status==='sold'?' (sold outside this monitor)':' (settled at expiry)')+'. Realised P/L '+(pl?cpmFmt(pl.cents):'—')+'.');cpmForget(l);}
+  cpmEvaluate();}
+function cpmNotice(key,msg){if(cpm.notice!==key){cpm.notice=key;log('Combined monitor: '+msg);}}
+// Builds the protected close. Returns {ready:false,key,msg} while it must wait, or {ready:true,net,legs,min:[cents]} to sell.
+function cpmPlan(){const L=cpm.legs,open=L.filter(cpmLegOpen),tot=cpmTotals();
+  if(L.some(l=>l.sellInFlight))return {ready:false,key:'inflight',msg:''};
+  if(!open.length)return {ready:false,key:'noopen',msg:''};
+  if(tot.est==null||open.some(l=>l.bid==null||l.buyPrice==null))return {ready:false,key:'noprice',msg:'waiting for live Deriv prices for every selected contract.'};
+  const net=tot.est;if(net<cpm.targetCents)return {ready:false,below:true,net,key:'',msg:''};
+  const exp=open.filter(l=>l.isExpired);if(exp.length)return {ready:false,net,key:'exp:'+exp.map(l=>l.contractId),msg:'combined P/L '+cpmFmt(net)+' has reached the target, but contract '+exp.map(l=>l.contractId).join(', ')+' has expired and is waiting for Deriv to settle it. Nothing is sold until it settles.'};
+  const bad=open.filter(l=>!l.validToSell);if(bad.length)return {ready:false,net,key:'nosell:'+bad.map(l=>l.contractId+l.validationError),msg:'combined P/L '+cpmFmt(net)+' has reached the target, but Deriv reports '+bad.map(l=>'contract '+l.contractId+' ('+l.contractType+') is not sellable right now'+(l.validationError?': "'+l.validationError+'"':'')).join('; ')+'. Nothing is sold. Selling only some contracts would leave the combined position unprotected, so monitoring continues.'};
+  const now=Date.now(),cool=open.filter(l=>now-l.lastSellAttempt<CPM_RETRY_MS);if(cool.length)return {ready:false,net,key:'cool',msg:''};
+  const stale=open.filter(l=>now-l.lastUpdate>CPM_FRESH_MS);if(stale.length)return {ready:false,net,stale,key:'stale',msg:'target reached. Refreshing the Deriv price for contract '+stale.map(l=>l.contractId).join(', ')+' before closing.'};
+  // Required proceeds from the open legs: their purchase cost + target - what closed legs already realised (Deriv-confirmed).
+  const closedReal=L.filter(l=>!cpmLegOpen(l)).reduce((s,l)=>{const r=cpmLegPL(l);return s+(r?r.cents:0);},0);
+  const buy=open.reduce((s,l)=>s+cpmCents(l.buyPrice),0),bids=open.map(l=>Math.max(0,cpmCents(l.bid))),B=bids.reduce((a,b)=>a+b,0);
+  const required=buy+cpm.targetCents-closedReal,slack=B-required;
+  if(slack<0)return {ready:false,net,key:'slack',msg:'combined P/L shows '+cpmFmt(net)+', but the live sell prices ('+money(B/100)+') do not cover the purchase cost plus the target ('+money(required/100)+'). Nothing is sold.'};
+  // Each leg may slip by its share of the spare amount. The minimums still add up to at least `required`.
+  const min=bids.map(b=>b-(B>0?Math.floor(slack*b/B):0));
+  if(min.reduce((a,b)=>a+b,0)<required)return {ready:false,net,key:'alloc',msg:'could not allocate protected minimum prices. Nothing is sold.'};
+  return {ready:true,net,legs:open,min,required,closedReal};}
+function cpmEvaluate(){
+  if(cpm.state==='monitoring'&&!cpm.closing){
+    if(cpm.legs.length&&cpm.legs.every(l=>l.final)){cpmComplete();return;}
+    const plan=cpmPlan();
+    if(plan.ready)cpmClose(plan);
+    else if(plan.stale){cpmNotice(plan.key,plan.msg);const c=cpmConn();if(c)for(const l of plan.stale)cpmPoll(l,c);}
+    else if(plan.msg)cpmNotice(plan.key,plan.msg);
+    else if(plan.below)cpm.notice='';}
+  cpmRender();}
+function cpmSellResult(l,r){l.sellInFlight=false;
+  if(r.status==='fulfilled'&&r.value&&r.value.sell){const s=r.value.sell;l.sell={soldFor:Number(s.sold_for),transactionId:s.transaction_id!=null?String(s.transaction_id):null};l.sellError=null;l.sellErrorCode=null;l.phase='sold';if(l.final)l.verified=true;
+    log('Contract '+l.contractId+' ('+l.contractType+'): Deriv CONFIRMED the sale. Sold for '+money(l.sell.soldFor,cpm.currency)+' (protected minimum '+money(l.minPrice/100,cpm.currency)+')'+(l.sell.transactionId?', transaction '+l.sell.transactionId:'')+'.'+(cpmCents(l.sell.soldFor)<l.minPrice?' WARNING: Deriv filled below the requested minimum.':''));
+    return 'sold';}
+  const e=r.status==='rejected'?r.reason:new Error('Deriv reply had no sell confirmation');
+  l.sellError=e.message;l.sellErrorCode=e.code||null;l.unknown=!!e.transport;if(!l.final)l.phase=l.isExpired?'expired':'open';
+  log('Contract '+l.contractId+' ('+l.contractType+'): sell NOT completed. Deriv API response: "'+e.message+'"'+(e.code?' [code '+e.code+']':'')+'. '+cpmExplain(e.message,e.code)+' It is NOT counted as sold.');
+  return 'refused';}
+async function cpmClose(plan){const c=cpmConn();if(!c){cpmNotice('noconn','target reached, but the connection is not ready. Nothing was sold.');return;}
+  const legs=plan.legs,cur0=cpm.currency;cpm.closing=true;
+  legs.forEach((l,i)=>{l.sellInFlight=true;l.phase='closing';l.minPrice=plan.min[i];l.lastSellAttempt=Date.now();});cpmRender();
+  log('COMBINED TARGET REACHED: '+cpm.legs.map(l=>{const r=cpmLegPL(l);return l.contractId+' '+l.contractType+' '+(r?cpmFmt(r.cents,cur0):'—')+(r&&r.realised?' (realised)':'');}).join(' + ')+' = '+cpmFmt(plan.net,cur0)+' (target '+cpmFmt(cpm.targetCents,cur0)+'). Sending protected sells together: '+legs.map((l,i)=>l.contractId+' min '+money(plan.min[i]/100,cur0)+' (bid '+money(l.bid,cur0)+')').join(', ')+'. Minimum proceeds '+money(plan.min.reduce((a,b)=>a+b,0)/100,cur0)+' cover the required '+money(plan.required/100,cur0)+'. This is an estimate until Deriv confirms each sale.');
+  // All sell requests are written back-to-back on the same socket, without waiting for any reply. price = minimum acceptable sell price.
+  const fired=sendConcurrent(legs.map((l,i)=>({sell:Number(l.contractId),price:plan.min[i]/100})),CPM_SELL_TIMEOUT,c);
+  const res=await Promise.allSettled(fired.promises);
+  const out=res.map((r,i)=>cpmSellResult(legs[i],r));
+  await cpmVerify(legs);
+  cpm.closing=false;
+  const sold=legs.filter((l,i)=>out[i]==='sold'||l.final),open=cpm.legs.filter(l=>!l.final&&!l.sell);
+  if(open.length&&sold.length)log('PARTIAL CLOSE: '+sold.map(l=>l.contractId).join(', ')+' closed (confirmed by Deriv). Still OPEN: '+open.map(l=>l.contractId+(l.sellError?' (Deriv: "'+l.sellError+'")':'')).join(', ')+'. The confirmed sale is kept and will not be sold again. Only the open contract'+(open.length>1?'s are':' is')+' managed now. '+(open.length>1?'They are':'It is')+' sold only when the total, including the realised part, still reaches the target with protected prices.');
+  else if(open.length)log('Combined close not completed: Deriv sold none of the contracts. All stay open. Monitoring continues with fresh prices.');
+  cpmEvaluate();}
+// Asks Deriv for each contract's actual state after a sell attempt. Sold legs are polled until Deriv reports them closed.
+async function cpmVerify(legs){await Promise.all(legs.map(async l=>{const tries=l.sell||l.unknown?6:1;
+  for(let i=0;i<tries&&!l.final;i++){const cc=cpmConn();if(cc){try{const p=(await send({proposal_open_contract:1,contract_id:Number(l.contractId)},15000,cc)).proposal_open_contract;if(p&&String(p.contract_id)===l.contractId){cpmApply(l,p);if(l.final){if(!l.sell&&l.final.status==='sold'&&l.unknown)l.sell={soldFor:l.final.sellPrice,transactionId:null,fromVerify:true};l.verified=!!l.sell;}}}catch(e){l.verifyError=e.message;}}
+    if(!l.final&&i<tries-1)await cpmWait(1000);}
+  if(l.final&&!l.loggedFinal){l.loggedFinal=true;cpmForget(l);log('Verified with Deriv: contract '+l.contractId+' is '+l.final.status.toUpperCase()+(l.final.sellPrice!=null?', sell price '+money(l.final.sellPrice,cpm.currency):'')+', realised P/L '+cpmFmt(cpmPLc(l))+'.');}
+  else if(l.sell&&!l.final)log('Contract '+l.contractId+': Deriv sent a sale receipt but has not yet reported the contract closed. It is checked again every few seconds.');
+  l.unknown=false;}));}
+// All selected contracts are closed or settled on Deriv. Reconcile the realised result from confirmed proceeds and purchase costs.
+function cpmComplete(){cpm.state='done';clearInterval(cpm.timer);cpm.timer=null;for(const l of cpm.legs)cpmForget(l);
+  const lines=cpm.legs.map(l=>{const r=cpmLegPL(l);const proceeds=l.final.status==='sold'?(l.final.sellPrice!=null?l.final.sellPrice:l.sell&&l.sell.soldFor):(l.final.profit!=null&&l.buyPrice!=null?l.buyPrice+l.final.profit:null);
+    return l.contractId+' '+l.contractType+': '+l.final.status+(l.sell?' by this monitor':'')+', cost '+money(l.buyPrice,cpm.currency)+', proceeds '+(proceeds!=null?money(proceeds,cpm.currency):'—')+', P/L '+(r?cpmFmt(r.cents):'not supplied by Deriv');});
+  cpm.realisedCents=cpm.legs.reduce((s,l)=>s+cpmPLc(l),0);
+  log('RECONCILIATION (Deriv-confirmed) — '+lines.join(' | ')+'. Realised combined P/L: '+cpmFmt(cpm.realisedCents)+'. '+(cpm.realisedCents>=cpm.targetCents?'The target '+cpmFmt(cpm.targetCents)+' was met.':'The target '+cpmFmt(cpm.targetCents)+' was NOT met'+(cpm.legs.some(l=>l.final.status!=='sold'||!l.sell)?' because at least one contract settled at expiry or was closed outside this monitor':'')+'.'));
+  cpmRender();}
+async function cpmStart(){
+  if(cpm.state==='monitoring'){log('Combined monitor is already running.');return;}
+  if(!isLive())throw new Error('connect to your Deriv account first.');
+  if(conn.account.account_id!==cpm.accountId&&cpm.legs.length)throw new Error('the selected contracts belong to another account.');
+  if(cpm.legs.length<2)throw new Error('select at least two open contracts. A single contract is never closed on its own profit.');
+  const closed=cpm.legs.filter(l=>l.final||l.sell);if(closed.length)throw new Error('contract '+closed.map(l=>l.contractId).join(', ')+' is already closed. Remove it before starting a new run.');
+  const t=Number($('cpmTarget').value);if(!Number.isFinite(t)||cpmCents(t)<1)throw new Error('the combined target must be at least +0.01, so a close can never lock in a loss.');
+  const c=conn;$('cpmStart').disabled=true;
+  try{await Promise.all(cpm.legs.map(l=>cpmPoll(l,c)));
+    const bad=cpm.legs.filter(l=>l.final||l.isExpired);if(bad.length)throw new Error('contract '+bad.map(l=>l.contractId+' ('+(l.final?l.final.status:'expired')+')').join(', ')+' is no longer open on Deriv. Remove it first.');
+    cpm.targetCents=cpmCents(t);cpm.state='monitoring';cpm.notice='';cpm.realisedCents=null;
+    for(const l of cpm.legs){l.sellError=null;l.sellErrorCode=null;l.minPrice=null;l.lastSellAttempt=0;}
+    log('Combined monitor STARTED on '+String(cpm.accountType||'').toUpperCase()+' account '+cpm.accountId+' for '+cpm.legs.length+' contracts: '+cpm.legs.map(l=>l.contractId+' '+l.contractType+(l.symbol?' '+l.symbol:'')+(l.validToSell?'':' [resale not available now]')).join(', ')+'. All of them are closed together only when combined P/L is at least '+cpmFmt(cpm.targetCents)+' and the protected minimum prices cover it. This monitor never buys.');
+    const syms=[...new Set(cpm.legs.map(l=>l.symbol).filter(Boolean))];if(syms.length>1)log('Combined monitor note: the contracts are on different symbols ('+syms.join(', ')+').');
+    if(!cpm.timer)cpm.timer=setInterval(cpmWatchdog,1000);
+  }finally{cpmEvaluate();}}
+function cpmStop(reason){if(cpm.closing){log('Combined monitor: sell requests are in progress and cannot be interrupted. Wait for Deriv to reply.');return;}if(cpm.state!=='monitoring')return;
+  cpm.state='stopped';log('Combined monitor stopped: '+reason+'. The monitor sold nothing on stopping. Open contracts stay open on Deriv'+(cpm.legs.some(l=>l.sell||l.final)?'. Contracts already closed in this run stay closed':'')+'.');cpmRender();}
+async function cpmFill(){if(!isLive()){log('Combined monitor: connect to your Deriv account first.');return;}
+  const r=await send({portfolio:1});const list=((r.portfolio&&r.portfolio.contracts)||[]).slice().sort((a,b)=>Number(b.purchase_time||0)-Number(a.purchase_time||0));
+  cpm.portfolio=list;const box=$('cpmPortfolio');
+  box.innerHTML=list.length?list.map(x=>{const id=String(x.contract_id),t=String(x.contract_type||'').toUpperCase();return '<label><input type="checkbox" data-cpm-pick="'+cpmEsc(id)+'"'+(cpmLeg(id)?' disabled checked':'')+'><span><b>#'+cpmEsc(id)+'</b> '+cpmEsc(CPM_TYPE_NAMES[t]||t)+' ('+cpmEsc(t)+') '+cpmEsc(x.symbol||x.underlying_symbol||'')+' · '+cpmEsc(money(x.buy_price))+(x.expiry_time?' · expires '+cpmEsc(new Date(x.expiry_time*1000).toLocaleTimeString()):'')+'</span></label>';}).join(''):'<div class="smallnote">No open positions on '+cpmEsc(conn.account.account_id)+'.</div>';
+  $('cpmAddPicked').style.display=list.length?'':'none';
+  log('Combined monitor: '+list.length+' open position'+(list.length===1?'':'s')+' on '+conn.account.account_id+(list.length?': '+list.map(x=>'#'+x.contract_id+' '+(x.contract_type||'')+' '+money(x.buy_price)).join(', ')+'. Tick the ones to monitor together, then press ADD SELECTED POSITIONS.':'.'));
+  return list;}
+function cpmPhaseLabel(l){if(l.final)return l.final.status==='sold'?(l.sell?'SOLD'+(l.verified?' (verified)':''):'SOLD outside monitor'):l.final.status==='cancelled'?'CANCELLED':'SETTLED ('+l.final.status+')';
+  if(l.sellInFlight)return 'CLOSING…';if(l.sell)return 'SOLD (awaiting Deriv status)';if(l.isExpired)return 'EXPIRED (awaiting settlement)';return 'OPEN';}
+function cpmRender(){const m=cpm,L=m.legs,cu=m.currency||cur();
+  const closedN=L.filter(l=>l.final||l.sell).length,partial=closedN>0&&closedN<L.length;
+  $('cpmStart').disabled=m.state==='monitoring'||m.closing;$('cpmStop').disabled=m.state!=='monitoring'||m.closing;$('cpmTarget').disabled=m.state==='monitoring';$('cpmAdd').disabled=m.closing;$('cpmFind').disabled=m.closing;$('cpmAddPicked').disabled=m.closing;
+  $('cpmState').textContent=m.closing?'Closing…':m.state==='monitoring'?(m.paused?'Paused':partial?'Monitoring · partially closed':'Monitoring'):m.state==='done'?'Finished':m.state==='stopped'?'Stopped':L.length?'Watching (not armed)':'Idle';
+  $('cpmState').className=m.state==='monitoring'&&!m.paused&&!m.closing?'good':m.closing?'state':'';
+  $('cpmCount').textContent=L.length?L.length+' ('+(L.length-closedN)+' open, '+closedN+' closed)':'0';
+  const tot=cpmTotals();
+  $('cpmNet').textContent=!L.length||tot.est==null?'—':cpmFmt(tot.est,cu)+' / target '+cpmFmt(m.state==='monitoring'||m.state==='done'?m.targetCents:cpmCents($('cpmTarget').value||0.1),cu);$('cpmNet').className=tot.est==null||!L.length?'':tot.est>=m.targetCents?'good':tot.est<0?'danger':'';
+  $('cpmReal').textContent=m.realisedCents!=null?cpmFmt(m.realisedCents,cu)+' (final)':tot.nReal?cpmFmt(tot.real,cu)+' ('+tot.nReal+' closed)':'—';$('cpmReal').className=m.realisedCents!=null?(m.realisedCents>=0?'good':'danger'):'';
+  if(!L.length){$('cpmList').innerHTML='<div class="leg">No contracts selected. Add a contract ID or load your open positions.</div>';return;}
+  $('cpmList').innerHTML=L.map(l=>{const r=cpmLegPL(l),d=cpmDurationInfo(l),ph=cpmPhaseLabel(l);
+    const cls=l.final?(l.final.status==='sold'?'ok':'warn'):l.sellError?'bad':l.isExpired?'warn':'';
+    const tagCls=l.final||l.sell?'good':l.sellInFlight?'warn':l.isExpired?'warn':'';
+    const resale=l.final?'No (contract closed)':l.isExpired?'No (expired)':l.validToSell?'Yes (Deriv reports it can be sold now)':'Not right now'+(l.validationError?' — Deriv: "'+l.validationError+'"'+(l.validationCode?' ['+l.validationCode+']':''):'');
+    const rows=['<b>#'+cpmEsc(l.contractId)+' · '+cpmEsc(l.typeName)+' ('+cpmEsc(l.contractType)+')<span class="cpm-tag '+tagCls+'">'+cpmEsc(ph)+'</span></b>',
+      'Market: '+cpmEsc(l.symbolName||l.symbol||'—'),
+      'Buy price: '+cpmEsc(l.buyPrice!=null?money(l.buyPrice,cu):'—')+' · Resale price now: '+cpmEsc(l.final?'—':l.bid!=null?money(l.bid,cu):'—'),
+      (r?(r.realised?'Realised P/L: ':'Current P/L (estimate): ')+'<span class="'+(r.cents>=0?'good':'danger')+'">'+cpmEsc(cpmFmt(r.cents,cu))+'</span>':'Current P/L: —'),
+      'Duration: '+cpmEsc(d.original)+' · Remaining: '+cpmEsc(l.final?'—':d.remaining),
+      'Expiry: '+cpmEsc(d.expiry),
+      'Resale: '+cpmEsc(resale),
+      'Deriv status: '+cpmEsc(l.derivStatus)+(l.isExpired?' · expired':''),
+      'Offered on symbol: '+cpmEsc(cpmOfferText(l))];
+    if(l.minPrice!=null&&(l.sellInFlight||l.sell||l.sellError))rows.push('Protected minimum sell price: '+cpmEsc(money(l.minPrice/100,cu)));
+    if(l.sell)rows.push('Sale confirmed by Deriv: '+cpmEsc(money(l.sell.soldFor,cu))+(l.sell.transactionId?' (tx '+cpmEsc(l.sell.transactionId)+')':''));
+    else if(l.sellError&&!l.final)rows.push('<span class="danger">Last sell refused — Deriv API: "'+cpmEsc(l.sellError)+'"'+(l.sellErrorCode?' ['+cpmEsc(l.sellErrorCode)+']':'')+'</span> '+cpmEsc(cpmExplain(l.sellError,l.sellErrorCode)));
+    const canRemove=!m.closing&&!l.sellInFlight&&!(m.state==='monitoring'&&(l.sell||l.final));
+    return '<div class="leg '+cls+'">'+rows.join('\n')+(canRemove?'<button type="button" data-cpm-remove="'+cpmEsc(l.contractId)+'">Remove from monitor (does not close it)</button>':'')+'</div>';}).join('');}
+$('cpmStart').addEventListener('click',()=>cpmStart().catch(e=>log('Combined monitor not started: '+e.message)));
+$('cpmStop').addEventListener('click',()=>cpmStop('stopped by user'));
+$('cpmAdd').addEventListener('click',()=>cpmAdd($('cpmAddId').value).then(()=>{$('cpmAddId').value='';}).catch(e=>log('Combined monitor: '+e.message)));
+$('cpmAddId').addEventListener('keydown',ev=>{if(ev.key==='Enter')$('cpmAdd').click();});
+$('cpmFind').addEventListener('click',()=>cpmFill().catch(e=>log('Combined monitor: could not read open positions: '+e.message)));
+$('cpmAddPicked').addEventListener('click',()=>{const ids=[...$('cpmPortfolio').querySelectorAll('input[data-cpm-pick]:checked:not(:disabled)')].map(x=>x.dataset.cpmPick);if(!ids.length){log('Combined monitor: tick at least one position first.');return;}cpmAddMany(ids).then(()=>cpmFill().catch(()=>{}));});
+$('cpmList').addEventListener('click',ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest('[data-cpm-remove]');if(b)cpmRemove(b.dataset.cpmRemove);});
+$('cpmTarget').addEventListener('input',()=>cpmRender());
+window.addEventListener('beforeunload',ev=>{if(cpmActive()||cpm.closing){ev.preventDefault();ev.returnValue='';}});
+
+// ---------- Live candle chart (added, self-contained; every name uses a `kc` prefix) ----------
+// Read-only display. It never sends proposal IDs to buy, and never subscribes to anything itself:
+// it reuses the ONE existing tick subscription (tickSubscription, opened by subscribeTicks) and only asks Deriv for
+// `ticks_history` (1-minute candles) and, for the barrier line, a one-off non-subscribing `proposal`.
+const KC_TIMEFRAMES={60:'1m',300:'5m',900:'15m',1800:'30m',3600:'1h',14400:'4h',86400:'1d'},KC_HISTORY=120,KC_KEEP=240;
+const KC_CONTRACT_BARRIER_TYPES=[...PRICE_BARRIER_TYPES,'CALL','PUT','CALLE','PUTE']; // open Rise/Fall contracts: Deriv's barrier = entry spot
+const kc={gen:0,gran:60,sym:null,subId:null,candles:[],pip:2,lastEpoch:0,lastTick:null,loading:false,error:'',feedError:'',buffer:[],cfg:{1:null,2:null},quotes:{},open:new Map(),w:0,h:0,dpr:1,zoom:1};
+function kcSymName(sym){const o=$('symbol').querySelector('option[value="'+sym+'"]');return o?o.textContent:sym;}
+function kcFmt(v){return Number.isFinite(v)?v.toFixed(kc.pip):'—';}
+function kcClearFeed(sym){kc.gen++;Object.assign(kc,{sym,subId:null,candles:[],buffer:[],lastEpoch:0,lastTick:null,loading:isLive(),error:'',feedError:''});kc.cfg={1:null,2:null};kc.open.clear();kcCountdown();kcCheckConfig();kcDraw();}
+function kcMarketStatus(sym,error){const status=$('marketState');const text=error?.code==='MarketIsClosed'?'Deriv reports that this market is closed.':error?'Deriv live feed unavailable: '+error.message:/^stpRNG[6-9]$/.test(sym)?'This legacy Step Index is not listed in the verified Deriv Options catalog.':'';
+  status.textContent=text;status.hidden=!text;}
+function kcMarketCategory(option){if(option?.dataset?.marketGroup)return [option.dataset.marketGroup,option.dataset.marketType||'General'];
+  const label=option?.parentElement?.label||'',symbol=option?.value||'';
+  if(label.startsWith('Forex'))return ['Forex',label.endsWith('Minor pairs')?'Minor pairs':'Major pairs'];
+  if(label.startsWith('Commodities'))return ['Commodities','Metals'];
+  if(label==='Stock Indices')return ['Stock Indices',/^OTC_(DJI|SPC|NDX)$/.test(symbol)?'American indices':/^OTC_(AS51|HSI|N225)$/.test(symbol)?'Asia/Oceania indices':'European indices'];
+  return ['Synthetic Indices',/^stpRNG/.test(symbol)?'Step Indices':!label||label.startsWith('Volatility')?'Volatility Indices':label];}
+function kcSyncMarketSelectors(){const option=$('symbol').selectedOptions[0], [group,type]=kcMarketCategory(option);
+  $('market').value=group;
+  if(kcLiveCatalogue){const types=[...new Set(kcLiveCatalogue.filter(x=>x.market===group).map(x=>x.type))];$('submarket').replaceChildren();
+    for(const t of types){const o=document.createElement('option');o.value=t;o.textContent=t;$('submarket').append(o);}
+  }
+  $('submarket').value=type;}
+// Called by subscribeTicks() once Deriv confirms the live tick subscription for `sym`.
+function kcFeed(sym,subId,firstTick,feedError){try{
+  const gen=++kc.gen,c=conn;Object.assign(kc,{sym,subId,candles:[],lastEpoch:0,lastTick:firstTick||null,loading:true,error:feedError||'',feedError:feedError||'',buffer:[]});
+  if(firstTick&&firstTick.pip_size!=null)kc.pip=Number(firstTick.pip_size);
+  if(firstTick)kc.buffer.push(firstTick);kcCountdown();kcDraw();kcSyncTime();
+  send({ticks_history:sym,style:'candles',granularity:kc.gran,count:KC_HISTORY,end:'latest',adjust_start_time:1}).then(r=>{
+    if(gen!==kc.gen||c!==conn)return;
+    if(r.pip_size!=null)kc.pip=Number(r.pip_size);
+    kc.candles=(r.candles||[]).map(c=>({epoch:Number(c.epoch),open:Number(c.open),high:Number(c.high),low:Number(c.low),close:Number(c.close)})).filter(c=>Number.isFinite(c.epoch)&&Number.isFinite(c.close)).sort((a,b)=>a.epoch-b.epoch);
+    kc.loading=false;const buf=kc.buffer;kc.buffer=[];for(const t of buf)kcApplyTick(t);kcCountdown();kcDraw();kcCheckConfig();
+  }).catch(e=>{if(gen!==kc.gen||c!==conn)return;kc.loading=false;kc.error='Candle history unavailable: '+e.message;kc.buffer=[];kcCountdown();kcDraw();});
+}catch(e){console.warn('Chart:',e);}}
+// Called from onSocketMessage for every tick. Only ticks of the current subscription and symbol are used.
+function kcOnTick(t){try{
+  if(!t||!kc.sym||t.symbol!==kc.sym||!kc.subId||(t.id&&t.id!==kc.subId))return;
+  if(!kc.lastTick||Number(t.epoch)>Number(kc.lastTick.epoch))kc.lastTick=t;
+  if(kc.loading){kc.buffer.push(t);return;}
+  if(kcApplyTick(t)){kcCountdown();kcDraw();}
+}catch(e){console.warn('Chart:',e);}}
+function kcApplyTick(t){const epoch=Number(t.epoch),q=Number(t.quote);if(!Number.isFinite(epoch)||!Number.isFinite(q))return false;
+  if(epoch<=kc.lastEpoch)return false; // duplicate or out-of-order tick
+  if(t.pip_size!=null)kc.pip=Number(t.pip_size);
+  const last=kc.candles.at(-1),anchor=last?.epoch??0,open=anchor+Math.floor((epoch-anchor)/kc.gran)*kc.gran;
+  if(last&&open<last.epoch)return false; // belongs to an older candle than history already covers
+  kc.lastEpoch=epoch;
+  if(!last||open>last.epoch){kc.candles.push({epoch:open,open:q,high:q,low:q,close:q});if(kc.candles.length>KC_KEEP)kc.candles.splice(0,kc.candles.length-KC_KEEP);}
+  else{last.high=Math.max(last.high,q);last.low=Math.min(last.low,q);last.close=q;}
+  return true;}
+function kcSyncTime(){if(!isLive()||!kc.subId)return;const c=conn,started=performance.now();
+  if(c.kcClockBusy||(c.kcClockAttempt!=null&&started-c.kcClockAttempt<30000))return;
+  c.kcClockBusy=true;c.kcClockAttempt=started;
+  send({time:1},5000,c).then(r=>{const received=performance.now(),epoch=Number(r.time);
+    if(c===conn&&epoch>0)c.kcClock={epoch:epoch+(received-started)/2000,sampledAt:received};
+  }).catch(()=>{}).finally(()=>{c.kcClockBusy=false;kcCountdown();});}
+function kcSecondsLeft(now,open,gran){return Math.ceil(open+(Math.floor((now-open)/gran)+1)*gran-now);}
+function kcCountdown(){const clock=conn?.kcClock,last=kc.candles.at(-1),elapsed=clock?performance.now()-clock.sampledAt:Infinity;
+  const now=clock?Math.max(clock.epoch+elapsed/1000,kc.lastEpoch):NaN;
+  let text='—';
+  if(isLive()&&!kc.loading&&!kc.error&&last&&kc.lastEpoch&&elapsed<90000&&Math.abs(now-kc.lastEpoch)<120){
+    const left=kcSecondsLeft(now,last.epoch,kc.gran),hours=Math.floor(left/3600),minutes=Math.floor(left/60)%60,seconds=left%60;
+    text=(hours?hours+':':'')+String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');
+  }
+  if($('kcCount').textContent!==text)$('kcCount').textContent=text;}
+// ----- barrier: from open contracts (proposal_open_contract) first, otherwise from Deriv's proposal for the leg's settings -----
+function kcOnContract(c){try{
+  const id=String(c&&c.contract_id||'');if(!id||!activePair)return;
+  const leg=Object.values(activePair.legs).find(l=>l.contractId===id);if(!leg)return;
+  const type=String(c.contract_type||leg.contractType||'').toUpperCase();
+  if(c.is_sold||['won','lost','sold'].includes(c.status)||!KC_CONTRACT_BARRIER_TYPES.includes(type)){if(kc.open.delete(id))kcDraw();return;}
+  const lines=[];const add=(v,name)=>{const x=Number(v);if(v!=null&&v!==''&&Number.isFinite(x))lines.push({abs:x,name});};
+  if(c.high_barrier!=null||c.low_barrier!=null){add(c.high_barrier,'HIGH');add(c.low_barrier,'LOW');}else add(c.barrier,'');
+  if(!lines.length)return;
+  kc.open.set(id,{n:leg.n,symbol:c.underlying||c.underlying_symbol||kc.sym,lines});kcDraw();
+}catch(e){console.warn('Chart:',e);}}
+function kcQuoteRequest(n){const stake=Number($('s'+n).value),duration=Number($('duration'+n).value),type=$('c'+n).value,barrier=$('b'+n).value.trim();
+  if(!isLive()||kc.sym!==$('symbol').value||!type||!Number.isFinite(stake)||stake<=0||!Number.isInteger(duration)||duration<1)return null;
+  if(DIGIT_TYPES.includes(type)&&!/^\d$/.test(barrier))return null;
+  if(TICK_SELECT_TYPES.includes(type)&&!/^[1-5]$/.test(barrier))return null;
+  const barriers=normalizedBarriers(n);
+  if(PRICE_BARRIER_TYPES.includes(type)&&(!barriers||(barriers.two&&Number(barriers.out[0])<=Number(barriers.out[1]))))return null;
+  return proposalRequest(n,stake,conn.account.currency,barriers);}
+function kcQuoteNumber(value){return typeof value==='number'||(typeof value==='string'&&value.trim())?Number(value):NaN;}
+function kcQuoteText(req,proposal){const price=kcQuoteNumber(proposal?.ask_price),payout=kcQuoteNumber(proposal?.payout);
+  if(!Number.isFinite(price)||!Number.isFinite(payout)||price<=0||payout<0)return 'Quote unavailable: Deriv did not return a valid price and payout.';
+  const decimals=value=>{const [mantissa,exponent]=String(value).toLowerCase().split('e');return Math.max(0,(mantissa.split('.')[1]?.length??0)-Number(exponent||0));};
+  const digits=Math.min(20,Math.max(2,decimals(proposal.ask_price),decimals(proposal.payout),decimals(req.amount)));
+  const profit=Number((payout-price).toFixed(digits));
+  const format=value=>value.toFixed(digits)+' '+req.currency;
+  const netRoi=profit/price*100,totalReturn=payout/price*100;
+  return ['Stake: '+format(req.amount)+' · Price: '+format(price),'Potential payout: '+format(payout),'Potential profit: '+format(profit)+' ('+netRoi.toFixed(2)+'%)',
+    'Potential total return: '+totalReturn.toFixed(2)+'% of purchase price',
+    req.underlying_symbol+' · '+req.contract_type+' · '+req.duration+req.duration_unit].join('\n');}
+function kcQuoteRequestOrNull(n){try{return kcQuoteRequest(n);}catch{return null;}}
+function kcQuoteKey(n,req){return req?JSON.stringify([req.underlying_symbol,req.currency,req.amount,req.contract_type,req.duration,req.duration_unit,$('b'+n).value,$('lb'+n).value]):null;}
+function kcCheckConfig(){for(const n of [1,2]){
+  const req=kcQuoteRequestOrNull(n),key=kcQuoteKey(n,req),c=conn,now=performance.now();
+  let quote=kc.quotes[n];
+  if(!quote||quote.c!==c||quote.key!==key){
+    kc.quotes[n]=quote={c,key,changedAt:now,checkedAt:null,busy:false};
+    if(kc.cfg[n]){kc.cfg[n]=null;kcDraw();}
+    $('kcQuote'+n).textContent=!isLive()?'Connect to see a Deriv quote.':key?'Loading Deriv quote…':'Enter a valid stake, duration and required contract fields.';
+  }
+  if(!key||quote.busy||cycleBusy||now-quote.changedAt<500||(quote.checkedAt!=null&&now-quote.checkedAt<20000))continue;
+  kcFetchQuote(n,req,quote);
+}}
+function kcFetchQuote(n,req,quote){const c=quote.c;quote.busy=true;
+  const current=()=>kc.quotes[n]===quote&&c===conn&&kcQuoteKey(n,kcQuoteRequestOrNull(n))===quote.key;
+  send({...req},15000,c).then(r=>{if(!current())return;const p=r.proposal||{},d=p.contract_details||{},spot=Number(p.spot),lines=[];
+    $('kcQuote'+n).textContent=kcQuoteText(req,p);
+    if(!PRICE_BARRIER_TYPES.includes(req.contract_type))return;
+    const add=(v,field,name)=>{const x=Number(v);if(v==null||!Number.isFinite(x))return;const typed=String(field||'').trim(),rel=/^[+-]/.test(typed)&&Number.isFinite(spot);lines.push(rel?{rel:x-spot,text:typed,name}:{abs:x,text:typed||String(v),name});};
+    if(d.high_barrier!=null||d.low_barrier!=null){add(d.high_barrier,req.barrier,'HIGH');add(d.low_barrier,req.barrier2,'LOW');}else add(d.barrier,req.barrier,'');
+    kc.cfg[n]={key:quote.key,lines};kcDraw();})
+  .catch(e=>{if(!current())return;kc.cfg[n]=null;$('kcQuote'+n).textContent='Quote unavailable: '+e.message;kcDraw();})
+  .finally(()=>{quote.busy=false;quote.checkedAt=performance.now();});}
+function kcBarriers(){const out=[];const openLegs=new Set();
+  for(const [,o] of kc.open){if(o.symbol!==kc.sym)continue;const leg=activePair&&Object.values(activePair.legs).find(l=>l.n===o.n&&!l.settled);if(!leg)continue;openLegs.add(o.n);for(const l of o.lines)out.push({price:l.abs,label:'BARRIER'+(l.name?' '+l.name:'')+': '+kcFmt(l.abs),n:o.n});}
+  const spot=kcLast();
+  for(const n of [1,2]){if(openLegs.has(n))continue;const c=kc.cfg[n];if(!c||!c.lines)continue;
+    for(const l of c.lines){const price=l.rel!=null?(spot!=null?spot+l.rel:null):l.abs;if(price==null)continue;out.push({price,label:'BARRIER'+(l.name?' '+l.name:'')+': '+l.text,n});}}
+  const seen=new Set();const uniq=out.filter(b=>{const k=b.price.toFixed(kc.pip);if(seen.has(k))return false;seen.add(k);return true;});
+  if(new Set(uniq.map(b=>b.n)).size>1)uniq.forEach(b=>b.label+=' (#'+b.n+')');return uniq;}
+function kcLast(){const l=kc.candles[kc.candles.length-1];return l?l.close:null;}
+// ----- drawing (plain canvas, no libraries) -----
+function kcResize(){const cv=$('kcCanvas');if(!cv||!cv.parentElement||!cv.getContext)return;const r=cv.parentElement.getBoundingClientRect();kc.dpr=window.devicePixelRatio||1;kc.w=Math.max(120,Math.floor(r.width));kc.h=Math.max(120,Math.floor(r.height));cv.width=kc.w*kc.dpr;cv.height=kc.h*kc.dpr;cv.style.width=kc.w+'px';cv.style.height=kc.h+'px';kcDraw();}
+function kcTag(g,x,y,text,bg,fg){g.font='bold 12px Arial';const w=g.measureText(text).width+10;g.fillStyle=bg;g.beginPath();if(g.roundRect)g.roundRect(x-w,y-10,w,20,4);else g.rect(x-w,y-10,w,20);g.fill();g.fillStyle=fg;g.textAlign='right';g.textBaseline='middle';g.fillText(text,x-5,y+0.5);}
+function kcDraw(){const cv=$('kcCanvas');if(!cv||!kc.w||!cv.getContext)return;const g=cv.getContext('2d');g.setTransform(kc.dpr,0,0,kc.dpr,0,0);const W=kc.w,H=kc.h;
+  g.fillStyle='#05070a';g.fillRect(0,0,W,H);
+  const live=isLive(),title=kcSymName(kc.sym||$('symbol').value)+' · '+KC_TIMEFRAMES[kc.gran];
+  $('kcTitle').textContent=title;
+  const st=$('kcState');
+  if(!live&&!kc.candles.length){st.textContent='Connect to load live candles';st.className='kc-state';}
+  else if(!live){st.textContent='Reconnecting…';st.className='kc-state warn';}
+  else if(kc.loading){st.textContent='Loading '+kcSymName(kc.sym)+'…';st.className='kc-state';}
+  else if(kc.error){st.textContent=kc.error;st.className='kc-state warn';}
+  else{st.textContent='LIVE';st.className='kc-state live';}
+  if(!kc.candles.length)return;
+  const padT=26,padB=18,axisW=70,plotW=W-axisW-6,plotH=H-padT-padB,step=Math.max(2,Math.max(5,Math.min(11,Math.floor(plotW/22)))*kc.zoom),cw=Math.max(1,Math.min(step-2,Math.round(step*0.72)));
+  const n=Math.max(1,Math.floor(plotW/step)),vis=kc.candles.slice(-n);
+  let hi=-Infinity,lo=Infinity;for(const c of vis){hi=Math.max(hi,c.high);lo=Math.min(lo,c.low);}
+  const bars=kcBarriers(),range0=Math.max(hi-lo,Math.abs(hi)*1e-5,Math.pow(10,-kc.pip));
+  for(const b of bars)if(b.price<=hi+range0*2&&b.price>=lo-range0*2){hi=Math.max(hi,b.price);lo=Math.min(lo,b.price);}
+  const pad=(hi-lo||range0)*0.08;hi+=pad;lo-=pad;
+  const Y=v=>padT+(hi-v)/(hi-lo)*plotH,clampY=y=>Math.min(padT+plotH,Math.max(padT,y));
+  // grid + price axis
+  g.strokeStyle='rgba(255,255,255,0.06)';g.lineWidth=1;g.fillStyle='#6b7785';g.font='10px Arial';g.textAlign='right';g.textBaseline='middle';
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Math.round(Y(v))+0.5;g.beginPath();g.moveTo(0,y);g.lineTo(plotW,y);g.stroke();g.fillText(v.toFixed(kc.pip),W-6,y);}
+  // candles (right-aligned)
+  const x0=plotW-vis.length*step,lblEvery=[1,2,5,10,15,30,60,120,240].find(m=>m*step>=48)||240;g.textAlign='center';g.textBaseline='alphabetic';
+  vis.forEach((c,i)=>{const x=Math.round(x0+i*step+step/2)+0.5,up=c.close>=c.open,col=up?'#22c55e':'#ef4444';
+    g.strokeStyle=col;g.beginPath();g.moveTo(x,Y(c.high));g.lineTo(x,Y(c.low));g.stroke();
+    const yo=Y(c.open),yc=Y(c.close);g.fillStyle=col;g.fillRect(Math.round(x-cw/2),Math.min(yo,yc),cw,Math.max(1,Math.abs(yc-yo)));
+    if((vis.length-1-i)%lblEvery===0&&i>2&&i<vis.length-2){g.fillStyle='#6b7785';g.font='10px Arial';const d=new Date(c.epoch*1000);g.fillText(kc.gran>=14400?d.toISOString().slice(5,10):String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),x,H-5);}});
+  // current price line + label
+  const last=vis[vis.length-1],py=Y(last.close),pcol=last.close>=last.open?'#16a34a':'#dc2626';
+  g.strokeStyle=pcol;g.setLineDash([2,3]);g.beginPath();g.moveTo(0,Math.round(py)+0.5);g.lineTo(plotW,Math.round(py)+0.5);g.stroke();g.setLineDash([]);
+  // barrier lines (orange, dashed)
+  const tags=[];
+  for(const b of bars){const raw=Y(b.price),y=clampY(raw),off=raw!==y;
+    g.strokeStyle='#f59e0b';g.lineWidth=1.5;g.setLineDash([6,4]);g.beginPath();g.moveTo(0,Math.round(y)+0.5);g.lineTo(plotW,Math.round(y)+0.5);g.stroke();g.setLineDash([]);g.lineWidth=1;
+    g.font='bold 11px Arial';g.fillStyle='#f59e0b';g.textAlign='left';g.textBaseline=y<padT+14?'top':'bottom';g.fillText(b.label+(off?(raw<y?' ▲':' ▼'):''),6,y<padT+14?y+3:y-3);
+    tags.push({y,text:kcFmt(b.price),bg:'#f59e0b',fg:'#111'});}
+  tags.push({y:py,text:kcFmt(last.close),bg:pcol,fg:'#fff',price:true});
+  // keep right-hand tags from overlapping (price tag stays put)
+  const pt=tags[tags.length-1];for(const t of tags){if(t.price)continue;if(Math.abs(t.y-pt.y)<21)t.y=t.y<=pt.y?pt.y-21:pt.y+21;t.y=Math.min(H-10,Math.max(10,t.y));}
+  for(const t of tags)kcTag(g,W-2,t.y,t.text,t.bg,t.fg);}
+// Symbol dropdown: show the switch immediately (the existing handler forgets the old feed and subscribes the new one;
+// kcFeed() then loads the new history). Ignored when the existing handler refuses the change.
+$('kcGran').addEventListener('change',()=>{const gran=Number($('kcGran').value);if(!KC_TIMEFRAMES[gran]||gran===kc.gran)return;
+  kc.gran=gran;if(isLive()&&kc.sym===$('symbol').value)kcFeed(kc.sym,kc.subId,kc.lastTick,kc.feedError);else kcDraw();});
+if(window.ResizeObserver)new ResizeObserver(kcResize).observe($('kcBox'));else window.addEventListener('resize',kcResize);
+// Zoom: buttons, mouse wheel, pinch (touch) and double-click to reset. Only changes candle width / how many are shown.
+const KC_ZOOM_MIN=0.35,KC_ZOOM_MAX=4;
+function kcSetZoom(z){try{z=Math.min(KC_ZOOM_MAX,Math.max(KC_ZOOM_MIN,Number(z)||1));if(Math.abs(z-1)<0.03)z=1;kc.zoom=z;
+  try{localStorage.setItem('kcZoom',String(z));}catch(_){}
+  $('kcZoomIn').disabled=z>=KC_ZOOM_MAX;$('kcZoomOut').disabled=z<=KC_ZOOM_MIN;$('kcZoomReset').textContent=(Math.round(z*10)/10)+'×';kcDraw();}catch(e){console.warn('Chart:',e);}}
+$('kcZoomIn').addEventListener('click',()=>kcSetZoom(kc.zoom*1.25));
+$('kcZoomOut').addEventListener('click',()=>kcSetZoom(kc.zoom/1.25));
+$('kcZoomReset').addEventListener('click',()=>kcSetZoom(1));
+$('kcCanvas').addEventListener('dblclick',()=>kcSetZoom(1));
+$('kcCanvas').addEventListener('wheel',e=>{e.preventDefault();kcSetZoom(kc.zoom*Math.exp(-Math.max(-100,Math.min(100,e.deltaY))*0.0025));},{passive:false});
+{let pinch=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  $('kcCanvas').addEventListener('touchstart',e=>{if(e.touches.length===2){pinch={d:dist(e.touches),z:kc.zoom};e.preventDefault();}},{passive:false});
+  $('kcCanvas').addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();kcSetZoom(pinch.z*dist(e.touches)/pinch.d);}},{passive:false});
+  $('kcCanvas').addEventListener('touchend',e=>{if(e.touches.length<2)pinch=null;});}
+kcSetZoom((()=>{try{return Number(localStorage.getItem('kcZoom'))||1;}catch(_){return 1;}})());
+for(const n of [1,2])for(const id of ['s','c','b','lb','duration','unit'])for(const event of ['input','change'])$(id+n).addEventListener(event,()=>queueMicrotask(kcCheckConfig));
+const kcTimer=setInterval(()=>{kcSyncTime();kcCountdown();kcCheckConfig();},250);if(kcTimer&&kcTimer.unref)kcTimer.unref();
+kcResize();
+
+// ---------- UI wiring ----------
+$('connect').addEventListener('click',connect);
+$('pat').addEventListener('keydown',ev=>{if(ev.key==='Enter')connect();});
+$('modeDemo').addEventListener('click',()=>switchAccount('demo'));
+$('modeReal').addEventListener('click',()=>switchAccount('real'));
+$('account').addEventListener('change',()=>switchAccount(selectedType,$('account').value));
+$('refreshBalance').addEventListener('click',async()=>{try{await verifyAccount(conn);log('Balance verified: '+Number(conn.balance).toFixed(2)+' '+conn.account.currency+' on '+conn.account.account_id+'.');}catch(e){log('Balance check failed: '+e.message);}});
+$('purchase').addEventListener('click',()=>runPair('manual').catch(e=>log('Purchase error: '+e.message)));
+$('activate').addEventListener('click',()=>{if(automationOn){stopAutomation('Stopped by user');return;}try{if(entriesHalted)throw new Error('entries are halted ('+haltReason+'). Use the recovery panel first.');if(cycleBusy)throw new Error('a pair is still open.');validateInputs();if(conn.account.account_type==='real'&&!confirm('Start automation on REAL account '+conn.account.account_id+' ('+conn.account.currency+')? It will place real-money trades.'))return;baseStakes=[Number($('s1').value),Number($('s2').value)];currentStakes=[...baseStakes];martingaleLevel=0;completedPairs=0;sessionNet=0;updateMetrics();automationOn=true;waitingExternal=$('external').checked;$('activate').textContent='STOP AUTOMATION';log('Automation started on '+conn.account.account_type.toUpperCase()+' account '+conn.account.account_id+'. Session counters reset.');if(waitingExternal){log('External trigger mode: press FIRE ONE PAIR to submit a pair.');updateMetrics();}else{runPair('automation start').catch(e=>{log('Start error: '+e.message);stopAutomation('Start failed');});}}catch(e){log('Cannot start: '+e.message);}});
+$('fireExternal').addEventListener('click',()=>{if(!automationOn){log('Start automation first to use the manual external trigger.');return;}if(!$('external').checked){log('Enable Manual external trigger first.');return;}if(cycleBusy){log('Current pair is still open. Wait for both contracts to settle.');return;}runPair('manual external trigger').catch(e=>log('External trigger error: '+e.message));});
+let selectedSymbol=$('symbol').value;
+$('symbol').addEventListener('change',()=>{if(automationOn||cycleBusy){$('symbol').value=selectedSymbol;kcSyncMarketSelectors();log('Stop automation and wait for open trades before changing market.');return;}
+  const sym=$('symbol').value,c=conn;selectedSymbol=sym;kcSyncMarketSelectors();kcMarketStatus(sym);currentPrice=null;$('price').textContent='—';kcClearFeed(sym);
+  if(!isLive())return;
+  c.marketChange=(c.marketChange||Promise.resolve()).then(async()=>{if(c!==conn||sym!==$('symbol').value)return;
+    if(tickSubscription){await send({forget:tickSubscription},15000,c);if(c!==conn)return;tickSubscription=null;}
+    if(c!==conn||sym!==$('symbol').value)return;await subscribeTicks();if(c===conn&&sym===$('symbol').value)await loadOfferings();
+  }).catch(e=>{if(c!==conn||sym!==$('symbol').value)return;log('Could not change price feed: '+e.message);kcMarketStatus(sym,e);kcFeed(sym,null,null,'Live feed unavailable: '+e.message);});});
+for(const [id,index] of [['market',0],['submarket',1]])$(id).addEventListener('change',()=>{
+  const select=$('symbol'),wanted=$(id).value,current=select.selectedOptions[0];
+  if(kcLiveCatalogue){
+    const group=id==='market'?wanted:$('market').value;
+    if(id==='market'){
+      const types=[...new Set(kcLiveCatalogue.filter(x=>x.market===group).map(x=>x.type))];
+      $('submarket').replaceChildren();for(const t of types){const o=document.createElement('option');o.value=t;o.textContent=t;$('submarket').append(o);}
+    }
+    const type=$('submarket').value;
+    const option=[...select.options].find(o=>o.dataset.marketGroup===group&&o.dataset.marketType===type);
+    if(option){select.value=option.value;select.dispatchEvent(new Event('change'));}else kcSyncMarketSelectors();
+    return;
+  }
+  if(kcMarketCategory(current)[index]===wanted){kcSyncMarketSelectors();return;}
+  const option=[...select.options].find(option=>kcMarketCategory(option)[index]===wanted);
+  if(!option){kcSyncMarketSelectors();$('marketState').textContent='No KipCore symbols are configured for '+wanted+'.';$('marketState').hidden=false;return;}
+  select.value=option.value;select.dispatchEvent(new Event('change'));
+});
+$('simFail').addEventListener('change',()=>{if($('simFail').checked){if(selectedType!=='demo'||(conn&&conn.account.account_type!=='demo')){$('simFail').checked=false;log('Test mode is only available on DEMO.');return;}log('TEST MODE ON (DEMO): the next pair will send the SELL buy order at price 0 so Deriv rejects it.');}else log('Test mode off.');});
+$('c1').addEventListener('change',()=>updateExtraContractFields(1));$('c2').addEventListener('change',()=>updateExtraContractFields(2));updateExtraContractFields(1);updateExtraContractFields(2);
+$('c1').addEventListener('change',onTradeTypeChange);$('c2').addEventListener('change',onTradeTypeChange);for(const n of [1,2]){$('duration'+n).addEventListener('change',onDurationChange);$('unit'+n).addEventListener('change',onDurationChange);}
+for(const id of ['b1','lb1','b2','lb2'])$(id).addEventListener('input',()=>{delete $(id).dataset.auto;});
+window.addEventListener('beforeunload',ev=>{const open=activePair&&Object.values(activePair.legs).some(l=>l.contractId&&!l.settled);if(open){ev.preventDefault();ev.returnValue='';}});
+window.addEventListener('pagehide',()=>closeConnection('page closed'));
+log('KIPCORE loaded. Choose DEMO or REAL, paste your Deriv PAT and press CONNECT. Default market: Step Index 400; duration: 6 minutes for each position (set separately under Position #1 and Position #2).');updateMetrics();renderStatus();
+</script>
+</body></html>

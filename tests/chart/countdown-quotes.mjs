@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {loadApp} from '../trade-types/harness.mjs';
+
+let elapsed=0;
+const app=loadApp(fileURLToPath(new URL('../../public/index.html',import.meta.url)),{now:()=>elapsed});
+const get=app.api.get;
+const countdown=get('kcSecondsLeft');
+assert.equal(countdown(1259.5,1200,60),1);
+assert.equal(countdown(1260,1200,60),60);
+assert.equal(countdown(1499.5,1200,300),1);
+assert.equal(countdown(1500,1200,300),300);
+assert.equal(countdown(1700,1234,300),134);
+
+const quoteText=get('kcQuoteText');
+const request={amount:1,currency:'USD',underlying_symbol:'R_50',contract_type:'CALL',duration:6,duration_unit:'m'};
+assert.match(quoteText(request,{ask_price:'1.00',payout:'1.88'}),/Potential payout: 1\.88 USD\nPotential profit: 0\.88 USD \(88\.00%\)/);
+assert.match(quoteText(request,{ask_price:'1.00',payout:'1.88'}),/Potential total return: 188\.00% of purchase price/);
+assert.match(quoteText(request,{ask_price:0.99,payout:1.99}),/Stake: 1\.00 USD · Price: 0\.99 USD[\s\S]*Potential profit: 1\.00 USD \(101\.01%\)/);
+assert.match(quoteText(request,{ask_price:'1.001',payout:'1.999'}),/Potential profit: 0\.998 USD/);
+assert.match(quoteText(request,{ask_price:1,payout:null}),/^Quote unavailable:/);
+
+const sent=[];
+const connection={account:{currency:'USD'},verified:true,pending:new Map(),socket:{readyState:1,send:data=>sent.push(JSON.parse(data))}};
+globalThis.kipcoreQuoteTestConnection=connection;
+get('conn=globalThis.kipcoreQuoteTestConnection;kc.sym="R_50";');
+delete globalThis.kipcoreQuoteTestConnection;
+for(const [id,value] of Object.entries({symbol:'R_50',c1:'CALL',s1:'1',duration1:'6',unit1:'m',c2:'PUT',s2:'1',duration2:'6',unit2:'m'}))app.set(id,value);
+get('kcCheckConfig')();
+elapsed=600;
+get('kcCheckConfig')();
+assert.equal(sent.length,2);
+assert.ok(sent.every(message=>message.proposal===1&&message.amount===1&&message.currency==='USD'&&!message.buy));
+app.set('s1','2');
+get('kcCheckConfig')();
+const reply=(message,proposal)=>get('onSocketMessage')(connection,{data:JSON.stringify({req_id:message.req_id,proposal})});
+reply(sent[0],{ask_price:1,payout:1.88});
+reply(sent[1],{ask_price:1,payout:1.88});
+await Promise.resolve();
+assert.match(app.els.kcQuote1.textContent,/Loading/);
+assert.match(app.els.kcQuote2.textContent,/Potential profit: 0\.88 USD/);
+elapsed=1200;
+get('kcCheckConfig')();
+assert.equal(sent[2].amount,2);
+reply(sent[2],{ask_price:2,payout:3.76});
+await Promise.resolve();
+assert.match(app.els.kcQuote1.textContent,/Potential profit: 1\.76 USD/);
+console.log('Countdown boundaries, proposal math and stale-quote rejection checked.');

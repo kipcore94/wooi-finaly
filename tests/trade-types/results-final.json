@@ -1,0 +1,938 @@
+[
+ {
+  "sym": "frxEURCAD",
+  "name": "UP",
+  "ct": "CALL",
+  "hedge": "PUT",
+  "offered": true,
+  "duration": "15m/15m",
+  "b1": "",
+  "lb1": "",
+  "barrierRowShown": false,
+  "barrierLabel": "Barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "CALL",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 15,
+     "duration_unit": "m"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.89,
+    "id": "0ed2bf33-1586-4b97-bfd5-39bdbcd2729a",
+    "buy": {
+     "buy": "0ed2bf33-1586-4b97-bfd5-39bdbcd2729a",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "PUT",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 15,
+     "duration_unit": "m"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.73,
+    "id": "2ec15114-143e-4a4e-add7-37dd7f1eb5f9",
+    "buy": {
+     "buy": "2ec15114-143e-4a4e-add7-37dd7f1eb5f9",
+     "price": 1
+    }
+   }
+  ],
+  "pass": true
+ },
+ {
+  "sym": "frxEURCAD",
+  "name": "DOWN",
+  "ct": "PUT",
+  "hedge": "CALL",
+  "offered": true,
+  "duration": "15m/15m",
+  "b1": "",
+  "lb1": "",
+  "barrierRowShown": false,
+  "barrierLabel": "Barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "PUT",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 15,
+     "duration_unit": "m"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.73,
+    "id": "a3e9754a-cb5b-48ae-81b6-7747f5bba409",
+    "buy": {
+     "buy": "a3e9754a-cb5b-48ae-81b6-7747f5bba409",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "CALL",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 15,
+     "duration_unit": "m"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.9,
+    "id": "6adf9330-c236-4aa5-8299-236f42e5a0cb",
+    "buy": {
+     "buy": "6adf9330-c236-4aa5-8299-236f42e5a0cb",
+     "price": 1
+    }
+   }
+  ],
+  "pass": true
+ },
+ {
+  "sym": "frxEURCAD",
+  "name": "HIGHER",
+  "ct": "HIGHER",
+  "hedge": "LOWER",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "1.58519",
+  "lb1": "",
+  "barrierRowShown": true,
+  "barrierLabel": "Barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "HIGHER",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 20,
+    "id": "4968fe2f-332a-4026-acce-cc4cb78e0576",
+    "buy": {
+     "buy": "4968fe2f-332a-4026-acce-cc4cb78e0576",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "LOWER",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: This contract offers no return.",
+    "buy": null
+   }
+  ],
+  "pass": false
+ },
+ {
+  "sym": "frxEURCAD",
+  "name": "LOWER",
+  "ct": "LOWER",
+  "hedge": "HIGHER",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "1.58519",
+  "lb1": "",
+  "barrierRowShown": true,
+  "barrierLabel": "Barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "LOWER",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: This contract offers no return.",
+    "buy": null
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "HIGHER",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 20,
+    "id": "7dae13a4-3985-4933-89f3-54d1368db1d9",
+    "buy": {
+     "buy": "7dae13a4-3985-4933-89f3-54d1368db1d9",
+     "price": 1
+    }
+   }
+  ],
+  "pass": false
+ },
+ {
+  "sym": "frxEURCAD",
+  "name": "ENDS BETWEEN",
+  "ct": "EXPIRYRANGE",
+  "hedge": "EXPIRYMISS",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "1.58519",
+  "lb1": "1.57850",
+  "barrierRowShown": true,
+  "barrierLabel": "High barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "EXPIRYRANGE",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519",
+     "barrier2": "1.57850"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 20,
+    "id": "c56d81f6-a0ce-4bbf-b502-d04c0bc14a33",
+    "buy": {
+     "buy": "c56d81f6-a0ce-4bbf-b502-d04c0bc14a33",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "EXPIRYMISS",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519",
+     "barrier2": "1.57850"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: This contract offers no return.",
+    "buy": null
+   }
+  ],
+  "pass": false
+ },
+ {
+  "sym": "frxEURCAD",
+  "name": "ENDS OUTSIDE",
+  "ct": "EXPIRYMISS",
+  "hedge": "EXPIRYRANGE",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "1.58519",
+  "lb1": "1.57850",
+  "barrierRowShown": true,
+  "barrierLabel": "High barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "EXPIRYMISS",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519",
+     "barrier2": "1.57850"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: This contract offers no return.",
+    "buy": null
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "EXPIRYRANGE",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519",
+     "barrier2": "1.57850"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 20,
+    "id": "5a81ebac-e65c-4028-9d9d-eb07d92c7035",
+    "buy": {
+     "buy": "5a81ebac-e65c-4028-9d9d-eb07d92c7035",
+     "price": 1
+    }
+   }
+  ],
+  "pass": false
+ },
+ {
+  "sym": "frxEURCAD",
+  "name": "STAYS BETWEEN",
+  "ct": "RANGE",
+  "hedge": "UPORDOWN",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "1.58519",
+  "lb1": "1.57850",
+  "barrierRowShown": true,
+  "barrierLabel": "High barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "RANGE",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519",
+     "barrier2": "1.57850"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: Barriers must be on either side of the spot.",
+    "buy": null
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "UPORDOWN",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519",
+     "barrier2": "1.57850"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: Barriers must be on either side of the spot.",
+    "buy": null
+   }
+  ],
+  "pass": false
+ },
+ {
+  "sym": "frxEURCAD",
+  "name": "GOES OUTSIDE",
+  "ct": "UPORDOWN",
+  "hedge": "RANGE",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "1.58519",
+  "lb1": "1.57850",
+  "barrierRowShown": true,
+  "barrierLabel": "High barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "UPORDOWN",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519",
+     "barrier2": "1.57850"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: Barriers must be on either side of the spot.",
+    "buy": null
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "RANGE",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCAD",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "1.58519",
+     "barrier2": "1.57850"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: Barriers must be on either side of the spot.",
+    "buy": null
+   }
+  ],
+  "pass": false
+ },
+ {
+  "sym": "frxEURCAD",
+  "name": "HIGH TICK",
+  "ct": "TICKHIGH",
+  "hedge": "TICKLOW",
+  "offered": false,
+  "duration": "15m/15m",
+  "b1": "3",
+  "lb1": "",
+  "barrierRowShown": true,
+  "barrierLabel": "Tick (1-5)",
+  "legs": [],
+  "appBlocked": "Position 1: High Tick (TICKHIGH) is not offered by Deriv for frxEURCAD. Offered here: Rise, Fall, Rise (allow equals), Fall (allow equals), Ends Outside, Ends Between, Higher, Lower, Stays Between, Goes Outside, Touch, No Touch."
+ },
+ {
+  "sym": "frxEURCAD",
+  "name": "LOW TICK",
+  "ct": "TICKLOW",
+  "hedge": "TICKHIGH",
+  "offered": false,
+  "duration": "15m/15m",
+  "b1": "3",
+  "lb1": "",
+  "barrierRowShown": true,
+  "barrierLabel": "Tick (1-5)",
+  "legs": [],
+  "appBlocked": "Position 1: Low Tick (TICKLOW) is not offered by Deriv for frxEURCAD. Offered here: Rise, Fall, Rise (allow equals), Fall (allow equals), Ends Outside, Ends Between, Higher, Lower, Stays Between, Goes Outside, Touch, No Touch."
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "UP",
+  "ct": "CALL",
+  "hedge": "PUT",
+  "offered": true,
+  "duration": "15m/15m",
+  "b1": "",
+  "lb1": "",
+  "barrierRowShown": false,
+  "barrierLabel": "Barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "CALL",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 15,
+     "duration_unit": "m"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.74,
+    "id": "526a58e9-9235-4af4-b5b3-cce46f5947df",
+    "buy": {
+     "buy": "526a58e9-9235-4af4-b5b3-cce46f5947df",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "PUT",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 15,
+     "duration_unit": "m"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.9,
+    "id": "89e1daaf-99c0-45f7-9040-1bbca6729585",
+    "buy": {
+     "buy": "89e1daaf-99c0-45f7-9040-1bbca6729585",
+     "price": 1
+    }
+   }
+  ],
+  "pass": true
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "DOWN",
+  "ct": "PUT",
+  "hedge": "CALL",
+  "offered": true,
+  "duration": "15m/15m",
+  "b1": "",
+  "lb1": "",
+  "barrierRowShown": false,
+  "barrierLabel": "Barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "PUT",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 15,
+     "duration_unit": "m"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.9,
+    "id": "c2d9b568-44c6-40f0-91a9-884325a4224e",
+    "buy": {
+     "buy": "c2d9b568-44c6-40f0-91a9-884325a4224e",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "CALL",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 15,
+     "duration_unit": "m"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.72,
+    "id": "3e589233-8e54-42fe-a79b-b3244f2b2fa7",
+    "buy": {
+     "buy": "3e589233-8e54-42fe-a79b-b3244f2b2fa7",
+     "price": 1
+    }
+   }
+  ],
+  "pass": true
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "HIGHER",
+  "ct": "HIGHER",
+  "hedge": "LOWER",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "0.92258",
+  "lb1": "",
+  "barrierRowShown": true,
+  "barrierLabel": "Barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "HIGHER",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.26,
+    "id": "b8fc4757-423d-4074-bdfa-4f5eab9ab83f",
+    "buy": {
+     "buy": "b8fc4757-423d-4074-bdfa-4f5eab9ab83f",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "LOWER",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 2.47,
+    "id": "01b71a8b-4bb9-4dc4-863e-9c247dc6b1d8",
+    "buy": {
+     "buy": "01b71a8b-4bb9-4dc4-863e-9c247dc6b1d8",
+     "price": 1
+    }
+   }
+  ],
+  "pass": true
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "LOWER",
+  "ct": "LOWER",
+  "hedge": "HIGHER",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "0.92258",
+  "lb1": "",
+  "barrierRowShown": true,
+  "barrierLabel": "Barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "LOWER",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 2.47,
+    "id": "2cdf5753-f31b-47d3-ac1b-a9bb23dcf25f",
+    "buy": {
+     "buy": "2cdf5753-f31b-47d3-ac1b-a9bb23dcf25f",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "HIGHER",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.26,
+    "id": "aab2ff51-12ae-402d-969b-97cde8de5cec",
+    "buy": {
+     "buy": "aab2ff51-12ae-402d-969b-97cde8de5cec",
+     "price": 1
+    }
+   }
+  ],
+  "pass": true
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "ENDS BETWEEN",
+  "ct": "EXPIRYRANGE",
+  "hedge": "EXPIRYMISS",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "0.92258",
+  "lb1": "0.91807",
+  "barrierRowShown": true,
+  "barrierLabel": "High barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "EXPIRYRANGE",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258",
+     "barrier2": "0.91807"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 3.62,
+    "id": "346d181c-1bc9-453c-9cf6-e173f1db4479",
+    "buy": {
+     "buy": "346d181c-1bc9-453c-9cf6-e173f1db4479",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "EXPIRYMISS",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258",
+     "barrier2": "0.91807"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.2,
+    "id": "4e0ca43c-25f9-4bd7-b7c2-b77d32e9ce3c",
+    "buy": {
+     "buy": "4e0ca43c-25f9-4bd7-b7c2-b77d32e9ce3c",
+     "price": 1
+    }
+   }
+  ],
+  "pass": true
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "ENDS OUTSIDE",
+  "ct": "EXPIRYMISS",
+  "hedge": "EXPIRYRANGE",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "0.92258",
+  "lb1": "0.91807",
+  "barrierRowShown": true,
+  "barrierLabel": "High barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "EXPIRYMISS",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258",
+     "barrier2": "0.91807"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 1.2,
+    "id": "c39effd5-31d8-469c-abef-65bf3a18224b",
+    "buy": {
+     "buy": "c39effd5-31d8-469c-abef-65bf3a18224b",
+     "price": 1
+    }
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "EXPIRYRANGE",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258",
+     "barrier2": "0.91807"
+    },
+    "ok": true,
+    "err": null,
+    "ask": 1,
+    "payout": 3.62,
+    "id": "2b070c37-d203-4de0-bb55-88ba18673b0f",
+    "buy": {
+     "buy": "2b070c37-d203-4de0-bb55-88ba18673b0f",
+     "price": 1
+    }
+   }
+  ],
+  "pass": true
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "STAYS BETWEEN",
+  "ct": "RANGE",
+  "hedge": "UPORDOWN",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "0.92258",
+  "lb1": "0.91807",
+  "barrierRowShown": true,
+  "barrierLabel": "High barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "RANGE",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258",
+     "barrier2": "0.91807"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: Barriers must be on either side of the spot.",
+    "buy": null
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "UPORDOWN",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258",
+     "barrier2": "0.91807"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: Barriers must be on either side of the spot.",
+    "buy": null
+   }
+  ],
+  "pass": false
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "GOES OUTSIDE",
+  "ct": "UPORDOWN",
+  "hedge": "RANGE",
+  "offered": true,
+  "duration": "1d/1d",
+  "b1": "0.92258",
+  "lb1": "0.91807",
+  "barrierRowShown": true,
+  "barrierLabel": "High barrier",
+  "legs": [
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "UPORDOWN",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258",
+     "barrier2": "0.91807"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: Barriers must be on either side of the spot.",
+    "buy": null
+   },
+   {
+    "req": {
+     "proposal": 1,
+     "amount": 1,
+     "basis": "stake",
+     "contract_type": "RANGE",
+     "currency": "USD",
+     "underlying_symbol": "frxEURCHF",
+     "duration": 1,
+     "duration_unit": "d",
+     "barrier": "0.92258",
+     "barrier2": "0.91807"
+    },
+    "ok": false,
+    "err": "ContractBuyValidationError: Barriers must be on either side of the spot.",
+    "buy": null
+   }
+  ],
+  "pass": false
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "HIGH TICK",
+  "ct": "TICKHIGH",
+  "hedge": "TICKLOW",
+  "offered": false,
+  "duration": "15m/15m",
+  "b1": "3",
+  "lb1": "",
+  "barrierRowShown": true,
+  "barrierLabel": "Tick (1-5)",
+  "legs": [],
+  "appBlocked": "Position 1: High Tick (TICKHIGH) is not offered by Deriv for frxEURCHF. Offered here: Rise, Fall, Rise (allow equals), Fall (allow equals), Ends Outside, Ends Between, Higher, Lower, Stays Between, Goes Outside, Touch, No Touch."
+ },
+ {
+  "sym": "frxEURCHF",
+  "name": "LOW TICK",
+  "ct": "TICKLOW",
+  "hedge": "TICKHIGH",
+  "offered": false,
+  "duration": "15m/15m",
+  "b1": "3",
+  "lb1": "",
+  "barrierRowShown": true,
+  "barrierLabel": "Tick (1-5)",
+  "legs": [],
+  "appBlocked": "Position 1: Low Tick (TICKLOW) is not offered by Deriv for frxEURCHF. Offered here: Rise, Fall, Rise (allow equals), Fall (allow equals), Ends Outside, Ends Between, Higher, Lower, Stays Between, Goes Outside, Touch, No Touch."
+ }
+]

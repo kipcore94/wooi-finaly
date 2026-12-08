@@ -1,0 +1,7 @@
+# robots.txt for Kipcore Hedging — https://kipcorehedging.netlify.app/
+# Every public page, image, icon and stylesheet may be crawled by all search engines
+# (Googlebot, Bingbot — which also powers Yahoo and DuckDuckGo results — and others).
+User-agent: *
+Allow: /
+
+Sitemap: https://kipcorehedging.netlify.app/sitemap.xml
